@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shelf-travel": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://tripshelf.pages.dev/mcp/all"
+      ]
+    }
+  }
+}

@@ -654,7 +654,7 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 ## This repository
 
-This repository holds documentation only: `README.md`, `README_KO.md`, `CHANGELOG.md` and `huggingface-card.md`. It has no app source code, no place or price data, and no personal data.
+This repository holds documentation and a few small MIT-licensed client examples: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md` and [`examples/`](examples/) (Claude Desktop / Cursor config, Python and Node clients). It has no app source code, no place or price data, and no personal data.
 
 ## Links
 

@@ -655,7 +655,7 @@ claude mcp list
 
 ## 이 저장소
 
-문서만 있습니다: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md`. 앱 소스 코드, 장소·요금 자료, 개인정보는 없습니다.
+문서와 작은 MIT 라이선스 예제가 있습니다: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md`, [`examples/`](examples/) (Claude Desktop / Cursor 설정, Python·Node 클라이언트). 앱 소스 코드, 장소·요금 자료, 개인정보는 없습니다.
 
 ## 링크
 
