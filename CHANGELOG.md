@@ -5,6 +5,12 @@ Traveller-visible changes to SeoulShelf, TripShelf, Entry & Duty-Free Guide and 
 Only things a traveller can notice are listed: new regions, cities and courses; changed duty-free rules, fares and exchange rates; replaced broken booking links; fixed errors. Internal code, infrastructure, security and operations notes are not listed.
 One to three lines per day, date in KST (Asia/Seoul). The same entries are planned to appear at `/changelog` on the three sites (in progress).
 
+## 2026-12-30
+
+- A sixth MCP tool is live on the unified endpoint (`https://tripshelf.pages.dev/mcp/all`): `get_booking_links` lists the stays, tours and tickets of any SeoulShelf or TripShelf course by day, with `official_url` or `official_booking_url` and, where available, a `booking_page` listing sellers (rows with an affiliate page carry `affiliate: true`; no extra cost to the traveller). Stays, tours and tickets only — no rental cars, no live prices or availability.
+- All six apps' `llms.txt` now carry an `Updated: 2026-12-30` date line, and the SEO and GEO site audit passes all 94 checks. The SeoulShelf and TripShelf `/connect/` pages now serve English page titles and descriptions by default (`?lang=ko` shows the Korean page).
+- README (English and Korean) and the Hugging Face card now open with a plain-AI vs MCP comparison table and live tool output from 2026-12-30; the GitHub repository's About description, website link and 9 topics are filled in.
+
 ## 2026-12-29
 
 - SeoulShelf, TripShelf and Entry & Duty-Free Guide opened public, read-only MCP servers (`/mcp`) and OpenAPI descriptions (`/openapi.json`), with setup pages at `/connect/` in 9 languages and an "AI에 연결하기 / Connect to your AI" menu item on the three sites. Links returned by the MCP carry `utm_source=mcp&utm_medium=ai_mcp`.

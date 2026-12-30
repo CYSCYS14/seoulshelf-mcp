@@ -1,6 +1,6 @@
 # SeoulShelf MCP
 
-**Free, read-only MCP servers that let an AI assistant plan a trip the way the SeoulShelf trip planners do: day-by-day schedules with real travel times, step-by-step transit, costs, official booking links, and the duty-free and customs rules for the way there and back.**
+**Free, read-only MCP servers that let an AI assistant plan a trip from the same data as the SeoulShelf trip planners: day-by-day schedules with estimated travel time and mode between stops, cost breakdowns, official and booking links, and the duty-free and customs rules for the way there and back.**
 
 SeoulShelf MCP is the public Model Context Protocol layer of three free web apps:
 
@@ -11,11 +11,179 @@ SeoulShelf MCP is the public Model Context Protocol layer of three free web apps
 | **Entry & Duty-Free Guide** | Duty-free allowances, customs declaration, tax refund, and flight delay compensation | https://customs-duty-guide.pages.dev/ |
 
 - Free. No sign-up, no API key, no payment.
-- Read-only. 5 tools on 3 live servers. Nothing is written or changed.
+- Read-only. 6 tools on one endpoint (`/mcp/all`); the three individual servers stay live. Nothing is written or changed.
 - 9 languages: English, 한국어, 日本語, 简体中文, 繁體中文, Español, العربية (right-to-left), Français, Português (Brasil).
 - Streamable HTTP. Supported MCP protocol versions: `2026-07-28` and `2025-06-18`.
 - Every cost is an estimate in South Korean won for 2 travellers sharing one room; flights are not included.
 - Opening hours, fares and rules change. Every response carries `data_version`, `last_checked` or `exchange_rate_date`, and links to the source.
+
+---
+
+## Why attach this MCP instead of asking plain AI?
+
+| | Plain AI, no tools | SeoulShelf MCP (`/mcp/all`) |
+|---|---|---|
+| **Transit and opening hours** | Writes a plausible route with vague timing, and can send you to a palace on its closing day. | Every stop comes back with `start` and `end` times, `opening_hours` where known, and `travel_from_previous { mode, minutes }` (walk, transit, taxi or car). Time between stops is an estimate by distance and mode; line numbers, transfers and last trains are not in the tool output. The `open_in_app` link opens the same plan in the free web app, where each leg has map directions (Naver Map, KakaoMap, Google Maps) and taxi buttons. |
+| **Cost math** | Guesses a round total, or gives none. | Splits the estimate into transport, food, accommodation and admissions. Live example, Seoul 3 days: `total_krw` 651,900 / `per_person_krw` 325,950 for 2 travellers = 27,900 + 268,000 + 284,000 + 72,000 KRW, `exchange_rate_date` 2026-12-30. Estimates exclude flights (and travel to the first city inside Korea). |
+| **Duty-free and entry rules** | Generalities from training data, possibly years out of date. | `get_duty_free_rules` returns allowances for 17 countries and regions, alcohol and tobacco limits, restricted items, the arrival or customs form, over-limit rules and VAT refund rules, with `official_sources` and `last_checked` (2026-12-22). Live output, Japan to Korea: US$800 per person, alcohol 2 L / US$400, e-liquid 20 ml, drones over 250 g need registration, plus the notice that Korea's e-Arrival Card online system is under maintenance from 14 Dec 2026 to 6 Jan 2027 (may change) and a paper card is used. Airport pickup and tax-refund counters, field-by-field arrival-card examples and the flight-delay calculator live in the linked customs-duty-guide.pages.dev web app. |
+| **Booking links** | Leaves you to search again. | `get_booking_links` returns the stays, tours and tickets in a course, day by day, with `official_url` or `official_booking_url` and, where available, a `booking_page` that lists sellers (Trip.com, Klook and others). Rows with an affiliate page carry `affiliate: true`, and the `notes` say a commission may be earned at no extra cost to the traveller. No rental cars, no live prices or availability, no claim about the cheapest seller. |
+| **Freshness and access** | Stale training memory, and tool use often needs a paid API key. | Free, read-only, no login, no API key: 6 tools on one Streamable HTTP endpoint, `https://tripshelf.pages.dev/mcp/all`, which fits Claude's single custom-connector slot on the free plan. Every response carries `data_version`, `exchange_rate_date` or `last_checked`; `llms.txt` carries `Updated: 2026-12-30`; the 2026-12-30 site audit passed 94 of 94 SEO and GEO checks. |
+
+Everything below is live output from `POST https://tripshelf.pages.dev/mcp/all` on 2026-12-30. Costs are estimates for 2 travellers sharing one room, in KRW.
+
+---
+
+## Live tool output (2026-12-30)
+
+### 1. `seoulshelf_search_courses` — `{"place": "seoul", "days": 3, "lang": "en", "limit": 5}`
+
+`matches: 4`. Top result:
+
+```json
+{
+  "course_id": "seoul-classic",
+  "title": "Seoul in three days, the classic route",
+  "summary": "Gyeongbokgung and Gwangjang Market, Namsan, then Seongsu and the river — the order for a first visit",
+  "cities": ["Seoul"],
+  "days": 3,
+  "nights": 2,
+  "themes": ["first_time"],
+  "estimated_cost": {
+    "total_krw": 651900,
+    "per_person_krw": 325950,
+    "total_usd_approx": 489,
+    "travellers": 2
+  },
+  "open_in_app": "https://seoulshelf-tools.pages.dev/?pl=seoul.2027-05-12.3.gbg-tosokchon-gwangjang-cheonggye-cdg-myeongdonggyoja-nseoul-myeongdong-jm-jangchungjokbal-seongsu-banpo&lang=en&utm_source=mcp&utm_medium=ai_mcp#board"
+}
+```
+
+The other three hits in the same response:
+
+| `course_id` | Title | `total_krw` | `per_person_krw` |
+|---|---|---|---|
+| `seoul-family` | Seoul with a baby: three winter days | 1,406,800 | 703,400 |
+| `mix-seoul-busan` | Seoul + Busan | 629,300 | 314,650 |
+| `mix-seoul-gangneung` | Seoul + Gangneung | 643,820 | 321,910 |
+
+`seoulshelf_get_course_detail` for `seoul-classic` (`{"course_id": "seoul-classic", "lang": "en"}`) adds `example_start_date: "2027-05-12"` and:
+
+```json
+{
+  "cost_breakdown_krw": {
+    "transport": 27900,
+    "food": 268000,
+    "accommodation": 284000,
+    "admissions_and_tours": 72000
+  }
+}
+```
+
+and 12 stops across 3 days, each with times, `opening_hours` and `travel_from_previous`:
+
+| Day | Start–end | Stop | Opening hours | From previous |
+|---|---|---|---|---|
+| 1 | 09:00–11:00 | Gyeongbokgung | 09:00-18:00 | — |
+| 1 | 11:30–12:30 | Tosokchon samgyetang (ginseng chicken soup) | 10:00-22:00 | walk 8 min |
+| 1 | 13:30–15:00 | Gwangjang Market | 09:00-23:00 | transit 18 min |
+| 1 | 17:30–18:30 | Cheonggyecheon | 24h | walk 8 min |
+| 2 | 09:00–11:00 | Changdeokgung | 09:00-17:30 | — |
+| 2 | 11:30–12:15 | Myeongdong Kyoja | 10:30-21:00 | transit 15 min |
+| 2 | 13:30–15:30 | N Seoul Tower | 10:30-22:30 | transit 14 min |
+| 2 | 17:30–19:30 | Myeongdong | 10:00-22:00 | transit 14 min |
+| 3 | 09:00–10:30 | Jongmyo Shrine | 09:00-17:30 | — |
+| 3 | 11:30–12:45 | Jangchung-dong jokbal street | 11:00-23:00 | transit 14 min |
+| 3 | 13:30–14:30 | Seongsu cafe street | 10:00-23:00 | transit 27 min |
+| 3 | 17:30–19:00 | Banpo Hangang Park | 24h | transit 35 min |
+
+`transport_krw` is 9,300 on each day. Stay: NINE TREE BY PARNAS SEOUL MYEONGDONG 2, `estimated_krw_per_night: 142000`.
+
+### 2. `tripshelf_search_courses` — `{"place": "tokyo", "days": 3, "lang": "en", "limit": 5}`
+
+`matches: 1`:
+
+```json
+{
+  "course_id": "jp.tokyo-family3",
+  "title": "Family 3 days with Disney",
+  "summary": "Enjoying Disney and theme parks",
+  "country": "Japan",
+  "cities": ["Tokyo"],
+  "days": 3,
+  "nights": 2,
+  "themes": ["family"],
+  "estimated_cost": {
+    "total_krw": 1161862,
+    "per_person_krw": 580931,
+    "total_usd_approx": 872,
+    "travellers": 2
+  },
+  "open_in_app": "https://tripshelf.pages.dev/?country=jp&preset=tokyo-family3&start=2027-05-12&lang=en&utm_source=mcp&utm_medium=ai_mcp#board"
+}
+```
+
+Response fields: `data_version: "2026-12-30"`, `exchange_rate_date: "2026-12-30"`.
+
+### 3. `get_duty_free_rules` — `{"from": "jp", "to": "kr", "lang": "en"}`
+
+Excerpt:
+
+```json
+{
+  "route": { "from": "Japan", "to": "Korea" },
+  "arriving": {
+    "goods_limit": "US$800 per person, total dutiable value",
+    "alcohol": "Alcohol up to 2 L in total and US$400 or less (no bottle limit)",
+    "tobacco": "One kind only: 200 cigarettes, 50 cigars, 200 heated-tobacco sticks, 20 ml e-liquid (under 1% nicotine), 110 g other e-cigarette, or 250 g other tobacco",
+    "restricted": "Meat, fruit, vegetables and seeds go through quarantine; counterfeit goods, firearms and swords are banned. Nicotine liquid counts as tobacco — 20 ml duty-free, the rest taxed. Drones over 250 g need registration and flight approval.",
+    "entry_form": "Foreign visitors: arrival card (online e-Arrival Card or paper), plus a customs declaration if you carry declarable goods",
+    "entry_form_tip": "Foreign visitors file the e-Arrival Card from 3 days before arrival. From 14 Dec 2026 to 6 Jan 2027 (may change) the online system is under maintenance, so fill in a paper card on board or at the airport. K-ETA holders and registered residents skip it, and with nothing to declare the customs form is skipped too."
+  },
+  "returning_home": {
+    "country": "Japan",
+    "goods_limit": "JPY 200,000 of goods bought abroad",
+    "alcohol": "3 bottles (about 760 ml each)",
+    "entry_form": "Register immigration and customs in Visit Japan Web, or use the paper form on board"
+  },
+  "tax_refund_when_shopping": {
+    "country": "Korea",
+    "minimum_purchase": "KRW 15,000 per transaction",
+    "tax_rate": "VAT 10%",
+    "how": "Instant at the till (under KRW 1,000,000) · downtown desk · airport"
+  },
+  "last_checked": "2026-12-22"
+}
+```
+
+### 4. `get_booking_links` — `{"course_id": "jp.tokyo-family3", "lang": "en"}`
+
+```json
+{
+  "course_id": "jp.tokyo-family3",
+  "title": "Family 3 days with Disney",
+  "bookings": [
+    { "name": "Tokyo Disneyland 1-Day Ticket", "type": "tour", "city": "Tokyo", "days": [1], "official_url": "https://www.tokyodisneyresort.jp/en/ticket/" },
+    { "name": "Tokyo Disney Resort Oriental Hotel", "type": "stay", "city": "Tokyo", "days": [1, 2], "estimated_krw_per_night": 320000, "official_url": "https://www.oriental-hotel.co.jp/" },
+    { "name": "Hakone Day Trip", "type": "tour", "city": "Tokyo", "days": [2], "official_url": "https://odakyu-global.com/passes/hakone-freepass/" },
+    { "name": "Sumo Experience Tour", "type": "tour", "city": "Tokyo", "days": [3], "official_url": "https://www.sumo.or.jp/" }
+  ],
+  "notes": [
+    "Live prices and availability are not included, and this tool does not know which seller is cheapest. Open booking_page to see the listed sellers, and official_booking_url or official_url to check the official price."
+  ],
+  "data_version": "2026-12-30"
+}
+```
+
+The same tool on `seoul-classic` returned both kinds of row side by side:
+
+| Name | Type | Days | Link fields |
+|---|---|---|---|
+| NINE TREE BY PARNAS SEOUL MYEONGDONG 2 | stay | 1, 2 | `booking_page` `https://seoulshelf-tools.pages.dev/go/hsbmuduq?lang=en`, sellers Trip.com, Klook, `affiliate: true`, `estimated_krw_per_night: 142000` |
+| Changdeokgung | sight | 2 | `official_booking_url` `https://royal.khs.go.kr/ROYAL/contents/R601000000.do?schGroupCode=cdg` |
+| N Seoul Tower | sight | 2 | `booking_page` `https://seoulshelf-tools.pages.dev/go/yykxt3pi?lang=en`, seller Klook, `affiliate: true` |
+| Jongmyo Shrine | sight | 3 | `official_booking_url` `https://royal.khs.go.kr/ROYAL/contents/R601000000.do?schGroupCode=jms` |
+
+Its `notes` say: "booking_page opens a Seoul Shelf page with affiliate booking buttons: Seoul Shelf may earn a commission, at no extra cost to the traveller. official_booking_url and official_url are not affiliate links."
 
 ---
 
@@ -26,7 +194,7 @@ SeoulShelf MCP is the public Model Context Protocol layer of three free web apps
 | 1 | **SeoulShelf** (South Korea) | Live | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | 2 | **TripShelf** (travel outside Korea) | Live | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | 3 | **Entry & Duty-Free Guide** | Live | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| 4 | **SeoulShelf MCP — unified endpoint** | **[Live]** | `https://tripshelf.pages.dev/mcp/all` | 5 read-only tools in one server |
+| 4 | **SeoulShelf MCP — unified endpoint** | **[Live]** | `https://tripshelf.pages.dev/mcp/all` | 6 read-only tools in one server |
 
 Each live server also publishes:
 
@@ -103,6 +271,14 @@ claude mcp list
 `item`: `all` (default), `goods`, `alcohol`, `tobacco`, `restricted`, `entry_form`, `tax_refund`.
 `to` is the country being visited; `from` is the country the traveller lives in and returns to. Leave `from` out to get only the arrival rules.
 
+### Booking links (unified endpoint)
+
+| Tool | Arguments | Returns |
+|---|---|---|
+| `get_booking_links` | `course_id`, `kind` (`stay` or `activity`), `lang` | For one course from SeoulShelf or TripShelf: the stays, tours and tickets it uses, by day, with `official_url` or `official_booking_url` and, where present, a `booking_page` with the listed sellers and `affiliate: true`. Stays, tours and tickets only; no rental cars, no live prices or availability. |
+
+`kind` is optional: `stay` returns accommodation rows only, `activity` returns tours, tickets and restaurants only. Leave it out for both.
+
 `lang` on all tools: `en`, `ko`, `ja`, `zh-CN`, `zh-TW`, `es`, `ar`, `fr`, `pt`.
 
 Give `place`, `theme` or both to the search tools; `place` works in any of the 9 languages (`Seoul`, `서울`, `Tokyo`, `도쿄`, `東京`). `days`, `max_krw_per_person`, `no_rental_car` and `limit` are optional; with neither a place nor a theme the tool answers with the list of covered places.
@@ -117,8 +293,9 @@ Every result carries an `open_in_app` URL. It opens the same course or route in 
 
 Booking links are labelled by type:
 
-- `official_url`, `official_booking_url`: the operator's own page (hotel, palace, tower).
+- `official_url`, `official_booking_url`: the operator's own page (hotel, palace, tower). Not affiliate links.
 - `affiliate_booking_urls`: booking partners such as Klook and Trip.com. The response's `notes` says that these are affiliate links.
+- `booking_page` (from `get_booking_links`): a page on the app that lists booking partners for that stay or ticket, with `sellers` and `affiliate: true`. The response's `notes` say a commission may be earned at no extra cost to the traveller.
 
 ---
 
@@ -128,6 +305,7 @@ These are the parts that a generic itinerary answer usually leaves out.
 
 ### 1. Step-by-step transit directions
 
+- **What the MCP returns, and what the app adds.** In the detail response each stop carries `travel_from_previous: { "mode": "transit", "minutes": 14 }` — an estimated mode and minutes by distance and mode. Line numbers, transfer steps and last-train times are not in the MCP response; those live in the linked web app, where each leg opens directions in a maps app.
 - **Airport to city, in steps.** For Incheon Terminal 1 and 2, Gimpo, Jeju and the other airports, the planner gives the ride in order: which line or bus number to take (AREX airport rail, subway lines, limousine bus numbers such as 6015), where to get off and transfer, then subway or walk to the stop; the route view opens with the transfer station and exit filled in. It also shows fares and minutes for each option: AREX, limousine bus, taxi or pick-up.
 - **Every leg between stops** is measured on foot, by subway, bus, taxi or car. The planner shows the minutes and fare of each option and picks the one that suits the distance and the group size (1–9 people).
 - **Transit passes and break-even.** SeoulShelf: Climate Card or T-money, the ways from Incheon Airport to Seoul and their fares (AREX express and regular, limousine, taxi, late-night options), late-night taxi or night bus, and Seoul to Busan, Gyeongju or Jeju by train, express bus or flight. TripShelf: 19 countries, 45 transit passes with a break-even calculation.
@@ -200,7 +378,7 @@ The servers return the plan; the free app it opens in adds these:
 
 ## Worked examples
 
-All responses below are real output from the live servers on 2026-12-29. Links and URLs are shortened to `...` where noted.
+All responses below are real output from the live servers on 2026-12-29; the section near the top has the 2026-12-30 output. Links and URLs are shortened to `...` where noted.
 
 ### Example 1. Seoul, 2 nights 3 days, K-pop theme
 
@@ -431,7 +609,7 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 ---
 
-## Coverage (as of 2026-12-29)
+## Coverage (as of 2026-12-30)
 
 | App | Coverage | Courses / content | Extras |
 |---|---|---|---|
@@ -467,7 +645,7 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 | Status | Item |
 |---|---|
-| **[Live]** | **Unified MCP endpoint** — one URL for Korea travel (24 regions, 270 courses), outbound travel (21 countries, 73 cities, 695 courses) and entry and duty-free (17 countries and regions): `https://tripshelf.pages.dev/mcp/all` (5 tools in one server). The three individual servers above stay live. |
+| **[Live]** | **Unified MCP endpoint** — one URL for Korea travel (24 regions, 270 courses), outbound travel (21 countries, 73 cities, 695 courses) and entry and duty-free (17 countries and regions): `https://tripshelf.pages.dev/mcp/all` (6 tools in one server, including `get_booking_links`). The three individual servers above stay live. |
 | [In progress] | **K-beauty theme** (theme tag and courses) in SeoulShelf (K-pop and K-food are live). |
 | [In progress] | **Entry & Duty-Free Guide: individual country pages** for Italy, Spain, Czechia, Germany, Austria and Portugal (with each country's major international airports), matching the 21 countries of TripShelf. These six are currently covered by the general EU rules only. |
 | [In progress] | **`/changelog` page** on the three sites, matching [CHANGELOG.md](CHANGELOG.md). |

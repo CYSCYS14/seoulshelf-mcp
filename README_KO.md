@@ -1,6 +1,6 @@
 # SeoulShelf MCP (한국어)
 
-**AI 비서가 실제 여행 플래너처럼 일정을 짜도록 돕는 무료 읽기 전용 MCP 서버입니다. 하루 단위 시간표, 실제 이동 시간, 단계별 대중교통, 예상 비용, 공식 예약 링크, 그리고 출국과 귀국 때의 면세·세관 규정까지 돌려줍니다.**
+**AI 비서가 SeoulShelf 플래너와 같은 자료로 일정을 짜도록 돕는 무료 읽기 전용 MCP 서버입니다. 하루 단위 시간표, 구간별 이동 수단과 예상 이동 시간, 비용 내역, 공식·예약 링크, 그리고 출국과 귀국 때의 면세·세관 규정까지 돌려줍니다.**
 
 SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층입니다.
 
@@ -11,11 +11,180 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | **입국·면세 가이드** | 면세 한도, 세관 신고, 택스리펀, 항공 지연 보상 | https://customs-duty-guide.pages.dev/ |
 
 - 무료. 가입 없음, API 키 없음, 결제 없음.
-- 읽기 전용. 라이브 서버 3곳에 도구 5개. 쓰기·변경 도구는 없습니다.
+- 읽기 전용. 한 입구(`/mcp/all`)에 도구 6개, 개별 서버 3곳도 그대로 라이브입니다. 쓰기·변경 도구는 없습니다.
 - 9개 언어: 한국어, English, 日本語, 简体中文, 繁體中文, Español, العربية(오른쪽에서 왼쪽), Français, Português (Brasil).
 - Streamable HTTP. 지원 MCP 프로토콜 버전: `2026-07-28`, `2025-06-18`.
 - 모든 비용은 2명이 1실을 함께 쓰는 기준의 원화 어림값이며, 항공권은 빠져 있습니다.
 - 영업시간·요금·규정은 바뀝니다. 모든 응답에 `data_version`·`last_checked`·`exchange_rate_date`와 출처가 함께 들어 있습니다.
+
+---
+
+## 일반 AI 대신 이 MCP를 붙이면
+
+| | 도구 없는 일반 AI | SeoulShelf MCP (`/mcp/all`) |
+|---|---|---|
+| **이동과 영업시간** | 그럴듯한 동선을 지어내고 시간은 대충 넘기며, 쉬는 날인 궁궐에 보내기도 합니다. | 장소마다 `start`·`end` 시각, 아는 곳의 `opening_hours`, 앞 장소에서 오는 `travel_from_previous { mode, minutes }`(도보·대중교통·택시·차)가 돌아옵니다. 구간 시간은 거리와 수단으로 어림한 값이고, 노선 번호·환승·막차는 도구 응답에 없습니다. `open_in_app` 링크로 열리는 무료 웹앱에서 구간마다 지도 길찾기(네이버지도·카카오맵·구글 지도)와 택시 버튼을 씁니다. |
+| **비용 계산** | 대략의 총액을 짐작하거나 아예 주지 않습니다. | 교통·식비·숙박·입장·체험으로 나눠 돌려줍니다. 라이브 예시, 서울 3일: 2명 기준 `total_krw` 651,900 / `per_person_krw` 325,950 = 27,900 + 268,000 + 284,000 + 72,000원, `exchange_rate_date` 2026-12-30. 항공권(한국 일정은 첫 도시까지 가는 교통비)은 빠진 어림값입니다. |
+| **면세·입국 규정** | 학습 시점에 머문 두루뭉술한 일반론. | `get_duty_free_rules`가 17개국·지역의 면세 한도, 술·담배 한도, 반입 제한 품목, 입국·세관 신고서, 한도 초과 규정, 택스리펀 규정을 `official_sources`·`last_checked`(2026-12-22)와 함께 돌려줍니다. 라이브 일본 출발·한국 도착 응답: 1인 US$800, 술 2L / US$400, 전자담배 액상 20ml, 드론 250g 초과 시 등록 — 그리고 2026-12-14~2027-01-06(변동 가능)에는 한국 전자입국신고(e-Arrival Card) 온라인 시스템이 점검 중이라 종이 입국신고서를 쓴다는 안내까지. 공항 인도장·환급 창구, 신고서 칸별 작성 예시, 항공 지연 보상 계산기는 링크로 열리는 customs-duty-guide.pages.dev 웹앱에 있습니다. |
+| **예약 링크** | 다시 검색하라고 합니다. | `get_booking_links`가 한 코스의 숙소·투어·티켓을 날짜별로, `official_url`·`official_booking_url`과 함께, 있는 경우 판매처를 모은 `booking_page`(트립닷컴·클룩 등)로 돌려줍니다. 제휴 페이지가 있는 행에는 `affiliate: true`가 붙고, `notes`에 여행자에게 추가 비용 없이 수수료를 받을 수 있다고 적습니다. 렌터카는 없고, 실시간 가격·예약 가능 여부나 최저가 보장은 없습니다. |
+| **최신성과 접근** | 학습 시점에 머문 기억, 도구를 쓰려면 유료 API 키가 필요한 경우가 많습니다. | 무료·읽기 전용·로그인 없음·API 키 없음: Streamable HTTP 주소 하나(`https://tripshelf.pages.dev/mcp/all`)에 도구 6개, Claude 무료 요금제의 커스텀 커넥터 한 자리에 들어갑니다. 응답마다 `data_version`·`exchange_rate_date` 또는 `last_checked`가 붙고, `llms.txt`에는 `Updated: 2026-12-30`, 2026-12-30 사이트 점검은 SEO·GEO 94개 항목을 모두 통과했습니다. |
+
+아래 값은 모두 2026-12-30에 `POST https://tripshelf.pages.dev/mcp/all`을 라이브로 호출한 출력입니다. 비용은 2명이 1실을 쓰는 기준의 원화 어림값입니다.
+
+---
+
+## 라이브 도구 출력 (2026-12-30)
+
+### 1. `seoulshelf_search_courses` — `{"place": "seoul", "days": 3, "lang": "en", "limit": 5}`
+
+`matches: 4`. 첫 결과:
+
+```json
+{
+  "course_id": "seoul-classic",
+  "title": "Seoul in three days, the classic route",
+  "summary": "Gyeongbokgung and Gwangjang Market, Namsan, then Seongsu and the river — the order for a first visit",
+  "cities": ["Seoul"],
+  "days": 3,
+  "nights": 2,
+  "themes": ["first_time"],
+  "estimated_cost": {
+    "total_krw": 651900,
+    "per_person_krw": 325950,
+    "total_usd_approx": 489,
+    "travellers": 2
+  },
+  "open_in_app": "https://seoulshelf-tools.pages.dev/?pl=seoul.2027-05-12.3.gbg-tosokchon-gwangjang-cheonggye-cdg-myeongdonggyoja-nseoul-myeongdong-jm-jangchungjokbal-seongsu-banpo&lang=en&utm_source=mcp&utm_medium=ai_mcp#board"
+}
+```
+
+같은 응답의 나머지 세 결과:
+
+| `course_id` | 제목 | `total_krw` | `per_person_krw` |
+|---|---|---|---|
+| `seoul-family` | Seoul with a baby: three winter days | 1,406,800 | 703,400 |
+| `mix-seoul-busan` | Seoul + Busan | 629,300 | 314,650 |
+| `mix-seoul-gangneung` | Seoul + Gangneung | 643,820 | 321,910 |
+
+`seoulshelf_get_course_detail`(`{"course_id": "seoul-classic", "lang": "en"}`)을 부르면 `example_start_date: "2027-05-12"`와 함께 다음이 옵니다:
+
+```json
+{
+  "cost_breakdown_krw": {
+    "transport": 27900,
+    "food": 268000,
+    "accommodation": 284000,
+    "admissions_and_tours": 72000
+  }
+}
+```
+
+그리고 3일 12개 장소가 시각·`opening_hours`·`travel_from_previous`와 함께 나옵니다:
+
+| 일차 | 시작–종료 | 장소 | 영업시간 | 앞 장소에서 |
+|---|---|---|---|---|
+| 1 | 09:00–11:00 | Gyeongbokgung | 09:00-18:00 | — |
+| 1 | 11:30–12:30 | Tosokchon samgyetang (ginseng chicken soup) | 10:00-22:00 | walk 8 min |
+| 1 | 13:30–15:00 | Gwangjang Market | 09:00-23:00 | transit 18 min |
+| 1 | 17:30–18:30 | Cheonggyecheon | 24h | walk 8 min |
+| 2 | 09:00–11:00 | Changdeokgung | 09:00-17:30 | — |
+| 2 | 11:30–12:15 | Myeongdong Kyoja | 10:30-21:00 | transit 15 min |
+| 2 | 13:30–15:30 | N Seoul Tower | 10:30-22:30 | transit 14 min |
+| 2 | 17:30–19:30 | Myeongdong | 10:00-22:00 | transit 14 min |
+| 3 | 09:00–10:30 | Jongmyo Shrine | 09:00-17:30 | — |
+| 3 | 11:30–12:45 | Jangchung-dong jokbal street | 11:00-23:00 | transit 14 min |
+| 3 | 13:30–14:30 | Seongsu cafe street | 10:00-23:00 | transit 27 min |
+| 3 | 17:30–19:00 | Banpo Hangang Park | 24h | transit 35 min |
+
+하루 교통비 `transport_krw`는 각각 9,300원. 숙소는 NINE TREE BY PARNAS SEOUL MYEONGDONG 2, `estimated_krw_per_night: 142000`.
+
+### 2. `tripshelf_search_courses` — `{"place": "tokyo", "days": 3, "lang": "en", "limit": 5}`
+
+`matches: 1`:
+
+```json
+{
+  "course_id": "jp.tokyo-family3",
+  "title": "Family 3 days with Disney",
+  "summary": "Enjoying Disney and theme parks",
+  "country": "Japan",
+  "cities": ["Tokyo"],
+  "days": 3,
+  "nights": 2,
+  "themes": ["family"],
+  "estimated_cost": {
+    "total_krw": 1161862,
+    "per_person_krw": 580931,
+    "total_usd_approx": 872,
+    "travellers": 2
+  },
+  "open_in_app": "https://tripshelf.pages.dev/?country=jp&preset=tokyo-family3&start=2027-05-12&lang=en&utm_source=mcp&utm_medium=ai_mcp#board"
+}
+```
+
+응답 필드: `data_version: "2026-12-30"`, `exchange_rate_date: "2026-12-30"`.
+
+### 3. `get_duty_free_rules` — `{"from": "jp", "to": "kr", "lang": "en"}`
+
+발췌:
+
+```json
+{
+  "route": { "from": "Japan", "to": "Korea" },
+  "arriving": {
+    "goods_limit": "US$800 per person, total dutiable value",
+    "alcohol": "Alcohol up to 2 L in total and US$400 or less (no bottle limit)",
+    "tobacco": "One kind only: 200 cigarettes, 50 cigars, 200 heated-tobacco sticks, 20 ml e-liquid (under 1% nicotine), 110 g other e-cigarette, or 250 g other tobacco",
+    "restricted": "Meat, fruit, vegetables and seeds go through quarantine; counterfeit goods, firearms and swords are banned. Nicotine liquid counts as tobacco — 20 ml duty-free, the rest taxed. Drones over 250 g need registration and flight approval.",
+    "entry_form": "Foreign visitors: arrival card (online e-Arrival Card or paper), plus a customs declaration if you carry declarable goods",
+    "entry_form_tip": "Foreign visitors file the e-Arrival Card from 3 days before arrival. From 14 Dec 2026 to 6 Jan 2027 (may change) the online system is under maintenance, so fill in a paper card on board or at the airport. K-ETA holders and registered residents skip it, and with nothing to declare the customs form is skipped too."
+  },
+  "returning_home": {
+    "country": "Japan",
+    "goods_limit": "JPY 200,000 of goods bought abroad",
+    "alcohol": "3 bottles (about 760 ml each)",
+    "entry_form": "Register immigration and customs in Visit Japan Web, or use the paper form on board"
+  },
+  "tax_refund_when_shopping": {
+    "country": "Korea",
+    "minimum_purchase": "KRW 15,000 per transaction",
+    "tax_rate": "VAT 10%",
+    "how": "Instant at the till (under KRW 1,000,000) · downtown desk · airport"
+  },
+  "last_checked": "2026-12-22"
+}
+```
+
+### 4. `get_booking_links` — `{"course_id": "jp.tokyo-family3", "lang": "en"}`
+
+```json
+{
+  "course_id": "jp.tokyo-family3",
+  "title": "Family 3 days with Disney",
+  "bookings": [
+    { "name": "Tokyo Disneyland 1-Day Ticket", "type": "tour", "city": "Tokyo", "days": [1], "official_url": "https://www.tokyodisneyresort.jp/en/ticket/" },
+    { "name": "Tokyo Disney Resort Oriental Hotel", "type": "stay", "city": "Tokyo", "days": [1, 2], "estimated_krw_per_night": 320000, "official_url": "https://www.oriental-hotel.co.jp/" },
+    { "name": "Hakone Day Trip", "type": "tour", "city": "Tokyo", "days": [2], "official_url": "https://odakyu-global.com/passes/hakone-freepass/" },
+    { "name": "Sumo Experience Tour", "type": "tour", "city": "Tokyo", "days": [3], "official_url": "https://www.sumo.or.jp/" }
+  ],
+  "notes": [
+    "Live prices and availability are not included, and this tool does not know which seller is cheapest. Open booking_page to see the listed sellers, and official_booking_url or official_url to check the official price."
+  ],
+  "data_version": "2026-12-30"
+}
+```
+
+같은 도구로 `seoul-classic`을 부르면 두 종류의 행이 나란히 나옵니다:
+
+| 이름 | 종류 | 일차 | 링크 필드 |
+|---|---|---|---|
+| NINE TREE BY PARNAS SEOUL MYEONGDONG 2 | stay | 1, 2 | `booking_page` `https://seoulshelf-tools.pages.dev/go/hsbmuduq?lang=en`, sellers Trip.com, Klook, `affiliate: true`, `estimated_krw_per_night: 142000` |
+| Changdeokgung | sight | 2 | `official_booking_url` `https://royal.khs.go.kr/ROYAL/contents/R601000000.do?schGroupCode=cdg` |
+| N Seoul Tower | sight | 2 | `booking_page` `https://seoulshelf-tools.pages.dev/go/yykxt3pi?lang=en`, seller Klook, `affiliate: true` |
+| Jongmyo Shrine | sight | 3 | `official_booking_url` `https://royal.khs.go.kr/ROYAL/contents/R601000000.do?schGroupCode=jms` |
+
+`notes` 문장: "booking_page opens a Seoul Shelf page with affiliate booking buttons: Seoul Shelf may earn a commission, at no extra cost to the traveller. official_booking_url and official_url are not affiliate links."
+
 
 ---
 
@@ -26,7 +195,7 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | 1 | **SeoulShelf** (한국 여행) | 라이브 | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | 2 | **TripShelf** (해외 여행) | 라이브 | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | 3 | **입국·면세 가이드** | 라이브 | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| 4 | **SeoulShelf MCP — 통합 입구** | **[라이브]** | `https://tripshelf.pages.dev/mcp/all` | 한 서버에 5개 읽기 전용 도구 |
+| 4 | **SeoulShelf MCP — 통합 입구** | **[라이브]** | `https://tripshelf.pages.dev/mcp/all` | 한 서버에 6개 읽기 전용 도구 |
 
 라이브 서버마다 함께 제공하는 문서:
 
@@ -103,6 +272,14 @@ claude mcp list
 `item`: `all`(기본), `goods`, `alcohol`, `tobacco`, `restricted`, `entry_form`, `tax_refund`.
 `to`는 여행할 나라, `from`은 살고 돌아갈 나라입니다. `from`을 빼면 입국 규정만 돌려줍니다.
 
+### 예약 링크 (통합 입구)
+
+| 도구 | 인자 | 돌려주는 것 |
+|---|---|---|
+| `get_booking_links` | `course_id`, `kind`(`stay` 또는 `activity`), `lang` | SeoulShelf·TripShelf 코스 하나에 쓰인 숙소·투어·티켓을 일차별로. `official_url`·`official_booking_url`, 있는 경우 판매처 목록과 `affiliate: true`가 붙은 `booking_page`. 숙소·투어·티켓만 다루며 렌터카는 없고, 실시간 가격·예약 가능 여부도 없습니다. |
+
+`kind`는 선택입니다: `stay`는 숙소만, `activity`는 투어·티켓·식당만 돌려줍니다. 빼면 둘 다 돌려줍니다.
+
 모든 도구의 `lang`: `en`, `ko`, `ja`, `zh-CN`, `zh-TW`, `es`, `ar`, `fr`, `pt`.
 
 검색 도구에는 `place`와 `theme` 중 하나 또는 둘 다를 넣습니다. `place`는 9개 언어 이름 모두 됩니다(`Seoul`, `서울`, `Tokyo`, `도쿄`, `東京`). `days`, `max_krw_per_person`, `no_rental_car`, `limit`은 선택입니다. 장소와 테마를 모두 빼면 다루는 지역 목록을 돌려줍니다.
@@ -117,8 +294,9 @@ claude mcp list
 
 예약 링크는 종류별로 표시합니다.
 
-- `official_url`, `official_booking_url`: 운영사 공식 페이지(호텔, 궁궐, 전망대 등).
+- `official_url`, `official_booking_url`: 운영사 공식 페이지(호텔, 궁궐, 전망대 등). 제휴 링크가 아닙니다.
 - `affiliate_booking_urls`: 클룩·트립닷컴 같은 예약 제휴사 링크. 응답의 `notes`에 제휴 링크라는 점이 적혀 있습니다.
+- `booking_page`(`get_booking_links`): 그 숙소·티켓의 예약 제휴사를 모아 둔 앱 안 페이지. `sellers`와 `affiliate: true`가 붙습니다. 응답의 `notes`에 여행자에게 추가 비용 없이 수수료를 받을 수 있다고 적습니다.
 
 ---
 
@@ -128,6 +306,7 @@ claude mcp list
 
 ### 1. 대중교통 단계별 안내
 
+- **MCP가 돌려주는 것과 앱이 더하는 것.** 상세 응답의 장소마다 `travel_from_previous: { "mode": "transit", "minutes": 14 }`이 들어 있습니다 — 거리와 수단으로 어림한 이동 수단과 분입니다. 노선 번호·환승·막차는 MCP 응답에 없고, 구간마다 지도 앱 길찾기가 열리는 링크된 웹앱에 있습니다.
 - **공항에서 시내까지 순서대로.** 인천 1·2터미널, 김포, 제주 등 공항마다 어떤 노선·버스 번호를 타고(AREX 공항철도, 도시철도, 6015 같은 리무진 버스 번호), 어디서 내려 갈아타고, 어디서 지하철·도보로 가는지 순서대로 안내합니다. 경로 보기를 누르면 환승역과 출구까지 채워진 지도 길찾기가 열립니다. AREX·리무진·택시·픽업별 요금과 분도 함께 보여 줍니다.
 - **장소 사이 모든 구간**을 도보·지하철·버스·택시·차로 각각 재고, 옵션마다 분과 요금을 보여 준 뒤 거리와 인원(1~9명)에 유리한 수단을 고릅니다.
 - **교통패스와 손익.** SeoulShelf: 기후동행카드와 T-money, 인천공항에서 서울 들어오는 방법과 요금(AREX 직통·일반, 리무진, 택시, 심야 교통), 심야 택시와 심야버스, 서울에서 부산·경주·제주를 기차·고속버스·항공으로 갈 때의 비교. TripShelf: 19개국 45개 교통패스의 안내와 손익 계산.
@@ -200,7 +379,7 @@ claude mcp list
 
 ## 실전 사용 예시
 
-아래 응답은 모두 2026-12-29 라이브 서버가 실제로 돌려준 값입니다. 긴 주소는 `...`로 줄였습니다.
+아래 응답은 모두 2026-12-29 라이브 서버가 실제로 돌려준 값입니다. 2026-12-30 출력은 맨 위 절에 있습니다. 긴 주소는 `...`로 줄였습니다.
 
 ### 예시 1. 서울 2박 3일, K-pop 테마
 
@@ -431,7 +610,7 @@ claude mcp list
 
 ---
 
-## 다루는 범위 (2026-12-29 기준)
+## 다루는 범위 (2026-12-30 기준)
 
 | 앱 | 범위 | 코스·내용 | 추가 |
 |---|---|---|---|
@@ -467,7 +646,7 @@ claude mcp list
 
 | 상태 | 항목 |
 |---|---|
-| **[라이브]** | **통합 MCP 입구** — 한국 여행(24개 지역, 270개 코스), 해외 여행(21개국, 73개 도시, 695개 코스), 입국·면세(17개국·지역)를 한 주소로: `https://tripshelf.pages.dev/mcp/all` (한 서버에 5개 도구). 위의 개별 서버 3곳은 그대로 유지. |
+| **[라이브]** | **통합 MCP 입구** — 한국 여행(24개 지역, 270개 코스), 해외 여행(21개국, 73개 도시, 695개 코스), 입국·면세(17개국·지역)를 한 주소로: `https://tripshelf.pages.dev/mcp/all` (한 서버에 6개 도구, `get_booking_links` 포함). 위의 개별 서버 3곳은 그대로 유지. |
 | [준비·확장 중] | **K-beauty 테마**(테마 태그와 코스, SeoulShelf). K-pop과 K-food는 라이브. |
 | [준비·확장 중] | **입국·면세 가이드 개별 국가 페이지** — 이탈리아, 스페인, 체코, 독일, 오스트리아, 포르투갈과 각국 주요 국제공항. 현재 이 6개국은 EU 공통 규정으로만 다룹니다. TripShelf의 21개국에 맞춥니다. |
 | [준비·확장 중] | 세 사이트의 **`/changelog` 페이지** ([CHANGELOG.md](CHANGELOG.md)와 같은 내용). |
