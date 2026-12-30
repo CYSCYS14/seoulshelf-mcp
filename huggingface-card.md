@@ -1,4 +1,5 @@
 ---
+license: cc-by-4.0
 pretty_name: SeoulShelf MCP
 language:
   - en
@@ -12,7 +13,9 @@ language:
 tags:
   - mcp
   - model-context-protocol
+  - remote-mcp
   - travel
+  - korea-travel
   - trip-planner
   - korea
   - duty-free
@@ -134,7 +137,7 @@ More worked examples (Tokyo 4 days by transit; Japan to Korea duty-free; Paris t
 
 | Status | Item |
 |---|---|
-| **[Coming Soon]** | Unified MCP endpoint for all three tool sets |
+| **[Live]** | Unified MCP endpoint — all three tool sets in one server: `https://tripshelf.pages.dev/mcp/all` |
 | [In progress] | K-beauty theme (theme tag and courses) |
 | [In progress] | Entry & Duty-Free Guide: individual country pages for Italy, Spain, Czechia, Germany, Austria and Portugal (with their major international airports) |
 | [In progress] | `/changelog` page on the three sites |

@@ -26,7 +26,7 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | 1 | **SeoulShelf** (한국 여행) | 라이브 | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | 2 | **TripShelf** (해외 여행) | 라이브 | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | 3 | **입국·면세 가이드** | 라이브 | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| 4 | **SeoulShelf MCP — 통합 입구** | **[Coming Soon]** | 세 도구 묶음을 한 주소로 (주소 발표 예정) | 한 서버에 세 도구 모두 |
+| 4 | **SeoulShelf MCP — 통합 입구** | **[라이브]** | `https://tripshelf.pages.dev/mcp/all` | 한 서버에 5개 읽기 전용 도구 |
 
 라이브 서버마다 함께 제공하는 문서:
 
@@ -467,7 +467,7 @@ claude mcp list
 
 | 상태 | 항목 |
 |---|---|
-| **[Coming Soon]** | **통합 MCP 입구** — 한국 여행(24개 지역, 270개 코스), 해외 여행(21개국, 73개 도시, 695개 코스), 입국·면세(17개국·지역)를 한 주소로. 위의 개별 서버 3곳은 그대로 유지. |
+| **[라이브]** | **통합 MCP 입구** — 한국 여행(24개 지역, 270개 코스), 해외 여행(21개국, 73개 도시, 695개 코스), 입국·면세(17개국·지역)를 한 주소로: `https://tripshelf.pages.dev/mcp/all` (한 서버에 5개 도구). 위의 개별 서버 3곳은 그대로 유지. |
 | [준비·확장 중] | **K-beauty 테마**(테마 태그와 코스, SeoulShelf). K-pop과 K-food는 라이브. |
 | [준비·확장 중] | **입국·면세 가이드 개별 국가 페이지** — 이탈리아, 스페인, 체코, 독일, 오스트리아, 포르투갈과 각국 주요 국제공항. 현재 이 6개국은 EU 공통 규정으로만 다룹니다. TripShelf의 21개국에 맞춥니다. |
 | [준비·확장 중] | 세 사이트의 **`/changelog` 페이지** ([CHANGELOG.md](CHANGELOG.md)와 같은 내용). |

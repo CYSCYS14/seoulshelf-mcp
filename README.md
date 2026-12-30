@@ -467,7 +467,7 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 | Status | Item |
 |---|---|
-| **[Coming Soon]** | **Unified MCP endpoint** — one URL for Korea travel (24 regions, 270 courses), outbound travel (21 countries, 73 cities, 695 courses) and entry and duty-free (17 countries and regions). The three individual servers above stay live. |
+| **[Live]** | **Unified MCP endpoint** — one URL for Korea travel (24 regions, 270 courses), outbound travel (21 countries, 73 cities, 695 courses) and entry and duty-free (17 countries and regions): `https://tripshelf.pages.dev/mcp/all` (5 tools in one server). The three individual servers above stay live. |
 | [In progress] | **K-beauty theme** (theme tag and courses) in SeoulShelf (K-pop and K-food are live). |
 | [In progress] | **Entry & Duty-Free Guide: individual country pages** for Italy, Spain, Czechia, Germany, Austria and Portugal (with each country's major international airports), matching the 21 countries of TripShelf. These six are currently covered by the general EU rules only. |
 | [In progress] | **`/changelog` page** on the three sites, matching [CHANGELOG.md](CHANGELOG.md). |
