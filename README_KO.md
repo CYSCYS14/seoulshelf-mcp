@@ -11,7 +11,7 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | **입국·면세 가이드** | 면세 한도, 세관 신고, 택스리펀, 항공 지연 보상 | https://customs-duty-guide.pages.dev/ |
 
 - 무료. 가입 없음, API 키 없음, 결제 없음.
-- 읽기 전용. 한 입구(`/mcp/all`)에 도구 6개, 개별 서버 3곳도 그대로 라이브입니다. 쓰기·변경 도구는 없습니다.
+- 읽기 전용. 한 입구(`/mcp/all`)에 도구 7개, 개별 서버 3곳도 그대로 라이브입니다. 일정·계정·예약을 바꾸는 도구는 없고, `build_itinerary_link`는 짠 일정을 짧은 공유 링크로 묶어 주기만 합니다.
 - 9개 언어: 한국어, English, 日本語, 简体中文, 繁體中文, Español, العربية(오른쪽에서 왼쪽), Français, Português (Brasil).
 - Streamable HTTP. 지원 MCP 프로토콜 버전: `2026-07-28`, `2025-06-18`.
 - 모든 비용은 2명이 1실을 함께 쓰는 기준의 원화 어림값이며, 항공권은 빠져 있습니다.
@@ -27,13 +27,14 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | **비용 계산** | 대략의 총액을 짐작하거나 아예 주지 않습니다. | 교통·식비·숙박·입장·체험으로 나눠 돌려줍니다. 라이브 예시, 서울 3일: 2명 기준 `total_krw` 651,900 / `per_person_krw` 325,950 = 27,900 + 268,000 + 284,000 + 72,000원, `exchange_rate_date` 2026-12-30. 항공권(한국 일정은 첫 도시까지 가는 교통비)은 빠진 어림값입니다. |
 | **면세·입국 규정** | 학습 시점에 머문 두루뭉술한 일반론. | `get_duty_free_rules`가 17개국·지역의 면세 한도, 술·담배 한도, 반입 제한 품목, 입국·세관 신고서, 한도 초과 규정, 택스리펀 규정을 `official_sources`·`last_checked`(2026-12-22)와 함께 돌려줍니다. 라이브 일본 출발·한국 도착 응답: 1인 US$800, 술 2L / US$400, 전자담배 액상 20ml, 드론 250g 초과 시 등록 — 그리고 2026-12-14~2027-01-06(변동 가능)에는 한국 전자입국신고(e-Arrival Card) 온라인 시스템이 점검 중이라 종이 입국신고서를 쓴다는 안내까지. 공항 인도장·환급 창구, 신고서 칸별 작성 예시, 항공 지연 보상 계산기는 링크로 열리는 customs-duty-guide.pages.dev 웹앱에 있습니다. |
 | **예약 링크** | 다시 검색하라고 합니다. | `get_booking_links`가 한 코스의 숙소·투어·티켓을 날짜별로, `official_url`·`official_booking_url`과 함께, 있는 경우 판매처를 모은 `booking_page`(트립닷컴·클룩 등)로 돌려줍니다. 제휴 페이지가 있는 행에는 `affiliate: true`가 붙고, `notes`에 여행자에게 추가 비용 없이 수수료를 받을 수 있다고 적습니다. 렌터카는 없고, 실시간 가격·예약 가능 여부나 최저가 보장은 없습니다. |
-| **최신성과 접근** | 학습 시점에 머문 기억, 도구를 쓰려면 유료 API 키가 필요한 경우가 많습니다. | 무료·읽기 전용·로그인 없음·API 키 없음: Streamable HTTP 주소 하나(`https://tripshelf.pages.dev/mcp/all`)에 도구 6개, Claude 무료 요금제의 커스텀 커넥터 한 자리에 들어갑니다. 응답마다 `data_version`·`exchange_rate_date` 또는 `last_checked`가 붙고, `llms.txt`에는 `Updated: 2026-12-30`, 2026-12-30 사이트 점검은 SEO·GEO 94개 항목을 모두 통과했습니다. |
+| **변경과 공유** | 바꾼 내용을 말로 다시 풀어 주고, 바뀐 일정을 여는 링크는 주지 않습니다. | `build_itinerary_link`는 코스와 바뀐 날만(하루 최대 4곳) 받아 시작일·인원·언어와 함께 그 일정을 정확히 여는 짧은 링크(`/s/<코드>`)를 돌려줍니다. |
+| **최신성과 접근** | 학습 시점에 머문 기억, 도구를 쓰려면 유료 API 키가 필요한 경우가 많습니다. | 무료·읽기 전용·로그인 없음·API 키 없음: Streamable HTTP 주소 하나(`https://tripshelf.pages.dev/mcp/all`)에 도구 7개, Claude 무료 요금제의 커스텀 커넥터 한 자리에 들어갑니다. 응답마다 `data_version`·`exchange_rate_date` 또는 `last_checked`가 붙고, `llms.txt`에는 `Updated: 2026-12-30`, 2026-12-30 (KST) 사이트 점검은 SEO·GEO 94개 항목을 모두 통과했습니다. |
 
-아래 값은 모두 2026-12-30에 `POST https://tripshelf.pages.dev/mcp/all`을 라이브로 호출한 출력입니다. 비용은 2명이 1실을 쓰는 기준의 원화 어림값입니다.
+아래 값은 모두 2026-12-30 (KST)에 `POST https://tripshelf.pages.dev/mcp/all`을 라이브로 호출한 출력입니다. 비용은 2명이 1실을 쓰는 기준의 원화 어림값입니다.
 
 ---
 
-## 라이브 도구 출력 (2026-12-30)
+## 라이브 도구 출력 — 2026-12-30 (KST)
 
 ### 1. `seoulshelf_search_courses` — `{"place": "seoul", "days": 3, "lang": "en", "limit": 5}`
 
@@ -185,6 +186,54 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 
 `notes` 문장: "booking_page opens a Seoul Shelf page with affiliate booking buttons: Seoul Shelf may earn a commission, at no extra cost to the traveller. official_booking_url and official_url are not affiliate links."
 
+### 5. `build_itinerary_link` — `{"course_id": "seoul-classic", "party_size": 3, "start_date": "2027-06-10", "trip_days": 2, "days": [{"day": 1, "places": ["Gyeongbokgung", "Tosokchon samgyetang (ginseng chicken soup)", "Bukchon Hanok Village", "Gwangjang Market"]}], "lang": "en"}`
+
+```json
+{
+  "open_in_app": "https://seoulshelf-tools.pages.dev/s/FRCGQN",
+  "based_on": "Seoul in three days, the classic route",
+  "course_id": "seoul-classic",
+  "language": "en",
+  "party_size": 3,
+  "start_date": "2027-06-10",
+  "end_date": "2027-06-11",
+  "days": 2,
+  "plan": [
+    {
+      "day": 1,
+      "date": "2027-06-10",
+      "city": "Seoul",
+      "places": [
+        "Gyeongbokgung",
+        "Tosokchon samgyetang (ginseng chicken soup)",
+        "Bukchon Hanok Village",
+        "Gwangjang Market"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-06-11",
+      "city": "Seoul",
+      "places": [
+        "Changdeokgung",
+        "Myeongdong Kyoja",
+        "N Seoul Tower",
+        "Myeongdong"
+      ]
+    }
+  ],
+  "notes": [
+    "The link opens this exact plan. Seoul Shelf works out times, travel and costs for 3 travellers on these dates, per person and in total. Costs from the course tools are for 2 travellers, so do not repeat them for another group size."
+  ],
+  "source": "Seoul Shelf (https://seoulshelf-tools.pages.dev)",
+  "data_version": "2026-12-30"
+}
+```
+
+1일차만 바꾸고(경복궁·토속촌·북촌한옥마을·광장시장) 일정을 2일로 줄이고 인원을 3명으로 바꾼 호출입니다. 손대지 않은 2일차는 코스 그대로이고, 일정은 2027-06-10~2027-06-11입니다. 돌려받은 `open_in_app`은 짧은 링크 `https://seoulshelf-tools.pages.dev/s/FRCGQN`이고, 302로 앱의 같은 일정(`...2027-06-10.2...p3&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board`)을 엽니다.
+
+`course_id`와 `party_size`만 넣고 부르면 코스 전체를 그대로 두고 코스의 예시 날짜(`2027-05-12`)를 쓰며 `https://seoulshelf-tools.pages.dev/s/WUEPSN`을 돌려줍니다. 실제 날짜를 물어 다시 부르라고 `notes`에 적혀 있습니다.
+
 
 ---
 
@@ -195,7 +244,7 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | 1 | **SeoulShelf** (한국 여행) | 라이브 | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | 2 | **TripShelf** (해외 여행) | 라이브 | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | 3 | **입국·면세 가이드** | 라이브 | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| 4 | **SeoulShelf MCP — 통합 입구** | **[라이브]** | `https://tripshelf.pages.dev/mcp/all` | 한 서버에 6개 읽기 전용 도구 |
+| 4 | **SeoulShelf MCP — 통합 입구** | **[라이브]** | `https://tripshelf.pages.dev/mcp/all` | 한 서버에 7개 도구(`build_itinerary_link` 포함) |
 
 라이브 서버마다 함께 제공하는 문서:
 
@@ -280,6 +329,14 @@ claude mcp list
 
 `kind`는 선택입니다: `stay`는 숙소만, `activity`는 투어·티켓·식당만 돌려줍니다. 빼면 둘 다 돌려줍니다.
 
+### 일정 링크 (통합 입구)
+
+| 도구 | 인자 | 돌려주는 것 |
+|---|---|---|
+| `build_itinerary_link` | `course_id`, `party_size`(1~9), `start_date`(`YYYY-MM-DD`), `trip_days`(1~14), `days`(바뀐 날만: `{ "day": 1, "places": [...] }`, 하루 최대 4곳, 최대 14일), `lang` | 바뀐 일정을 앱에서 여는 짧은 링크(`open_in_app`, `https://…/s/<코드>`), 확정된 `start_date`·`end_date`, `plan`(날마다 도시와 방문 순서대로의 장소), `notes`, 고른 날짜에 쉬는 중인 장소가 있으면 `closed_on_the_day` 안내 |
+
+`seoulshelf_search_courses`나 `tripshelf_search_courses`가 돌려준 `course_id`에서 시작해 바뀐 날만 보냅니다. 빠진 날은 코스 그대로입니다. `trip_days`를 줄이면 뒤 날이 빠지고, 늘이면 늘린 날의 `days`를 보내야 합니다. `party_size`는 여행 인원입니다(정해지지 않았으면 사용자에게 묻습니다). 장소는 앱이 아는 곳이어야 하고(`get_course_detail`의 이름을 지원 9개 언어 그대로 쓰면 됩니다), 하루의 장소는 한 도시 안이어야 합니다. 링크를 받은 사람은 누구나 열 수 있으니 사용자에게 알리고, 이름·연락처 같은 개인정보는 어느 필드에도 넣지 않습니다.
+
 모든 도구의 `lang`: `en`, `ko`, `ja`, `zh-CN`, `zh-TW`, `es`, `ar`, `fr`, `pt`.
 
 검색 도구에는 `place`와 `theme` 중 하나 또는 둘 다를 넣습니다. `place`는 9개 언어 이름 모두 됩니다(`Seoul`, `서울`, `Tokyo`, `도쿄`, `東京`). `days`, `max_krw_per_person`, `no_rental_car`, `limit`은 선택입니다. 장소와 테마를 모두 빼면 다루는 지역 목록을 돌려줍니다.
@@ -290,7 +347,7 @@ claude mcp list
 
 ### 응답 속 링크
 
-모든 결과에는 `open_in_app` 주소가 들어 있습니다. 같은 코스나 같은 경로를 무료 웹앱에서 열고 날짜·인원·장소를 바꿀 수 있습니다. MCP가 돌려주는 링크에는 `utm_source=mcp&utm_medium=ai_mcp`가 붙습니다.
+모든 결과에는 `open_in_app` 주소가 들어 있습니다. 같은 코스나 같은 경로를 무료 웹앱에서 열고 날짜·인원·장소를 바꿀 수 있습니다. MCP가 돌려주는 링크에는 `utm_source=mcp&utm_medium=ai_mcp`가, 통합 입구(`/mcp/all`)가 돌려주는 링크에는 `utm_campaign=mcp_all`이 함께 붙습니다. `build_itinerary_link`는 같은 조건으로 앱의 그 일정을 여는 짧은 링크(`/s/<코드>`)를 돌려줍니다.
 
 예약 링크는 종류별로 표시합니다.
 
@@ -361,7 +418,7 @@ claude mcp list
 - 앱과 MCP 도구가 **9개 언어**로 동작합니다. `lang`으로 이름·규정·링크의 언어를 고릅니다.
 - 일정을 보는 데 **계정도, 앱 설치도 필요 없습니다**. 앱에 저장한 일정은 브라우저에만 남습니다.
 - 앱과 MCP 서버는 **무료**입니다.
-- **매일 업데이트 로그**: 이 저장소의 [CHANGELOG.md](CHANGELOG.md)는 여행자가 눈으로 알 수 있는 변화만 적습니다 — 새 지역·도시·코스, 바뀐 면세 규정·요금·환율, 끊긴 링크 교체, 오류 수정 — 하루 1~3줄. 세 사이트의 `/changelog` 페이지는 준비 중입니다.
+- **매일 업데이트 로그**: 이 저장소의 [CHANGELOG.md](CHANGELOG.md)는 여행자가 눈으로 알 수 있는 변화만 적습니다 — 새 지역·도시·코스, 바뀐 면세 규정·요금·환율, 끊긴 링크 교체, 오류 수정 — 하루 최대 4줄. 세 사이트의 `/changelog` 페이지는 준비 중입니다.
 - **바로 연결.** 계정도, 설치도, API 키도, 결제도 없습니다. `/connect/` 페이지에 클라이언트마다 복사 버튼과 「지금 연결해 보기」 예시 질문이 있습니다.
 
 ### 9. 무료 앱에서 일정을 열면 더해지는 것 (MCP 도구 아님)
@@ -379,7 +436,7 @@ claude mcp list
 
 ## 실전 사용 예시
 
-아래 응답은 모두 2026-12-29 라이브 서버가 실제로 돌려준 값입니다. 2026-12-30 출력은 맨 위 절에 있습니다. 긴 주소는 `...`로 줄였습니다.
+아래 응답은 모두 2026-12-29 (KST) 라이브 서버가 실제로 돌려준 값입니다. 2026-12-30 (KST) 출력은 맨 위 절에 있습니다. 긴 주소는 `...`로 줄였습니다.
 
 ### 예시 1. 서울 2박 3일, K-pop 테마
 
@@ -610,13 +667,15 @@ claude mcp list
 
 ---
 
-## 다루는 범위 (2026-12-30 기준)
+## 다루는 범위 — 2026-12-30 (KST) 기준
 
 | 앱 | 범위 | 코스·내용 | 추가 |
 |---|---|---|---|
 | **SeoulShelf** | 한국 24개 지역: 서울, 부산, 제주, 경주, 안동, 전주, 강릉, 속초, 수원, 인천(강화 포함), 대전, 대구, 여수, 통영, 거제, 목포, 춘천, 단양, 군산, 담양, 포항, 양양, 평창, 울릉도 | 추천 코스 270개(한 지역 안 264개, 여러 지역 연결 6개) | 계산기 8개 |
 | **TripShelf** | 21개국 73개 도시: 베트남, 일본, 중국, 대만, 필리핀, 라오스, 태국, 싱가포르, 홍콩, 프랑스, 이탈리아, 스페인, 체코, 독일, 스위스, 오스트리아, 포르투갈, 미국, 캐나다, 영국, 호주 (유럽 여러 나라 안내 별도) | 추천 코스 695개 | 19개국 45개 교통패스 손익 비교, 계산기 7개 |
 | **입국·면세 가이드** | 17개국·지역: 한국, 일본, 중국, 대만, 홍콩, 태국, 베트남, 필리핀, 싱가포르, 라오스, 미국, 캐나다, 영국, 호주, 유럽연합(EU), 프랑스, 스위스 | 다섯 단계 안내, 국제선 정기편 공항, 신고서 예시, 세금·환급 계산기 | 항공 보상 탭: EU261, UK261, 한국, 미국 DOT, 캐나다 APPR, 몬트리올 협약 |
+
+내부의 공개 POI 묶음은 도시 데이터셋 117개를 담고 있고, 위 TripShelf 선택기와 코스는 검증된 73개 도시를 씁니다.
 
 **SeoulShelf 계산기 8개:** 기후동행카드·T-money · 인천공항에서 서울로 오는 방법과 요금 · 하루 예산 · eSIM·포켓 와이파이 · 심야 택시·심야버스 · 신발·옷 사이즈와 220V 콘센트 · 쇼핑 택스리펀 · 서울에서 부산·경주·제주(기차·고속버스·항공).
 
@@ -636,7 +695,7 @@ claude mcp list
 
 ## 개인정보와 안전
 
-- **읽기 전용, 로그인 없음, API 키 없음.** 정보와 링크만 돌려주며 쓰기·예약·결제 도구는 없습니다.
+- **읽기 전용, 로그인 없음, API 키 없음.** 정보와 링크만 돌려주며 예약·결제 도구는 없습니다. `build_itinerary_link`는 돌려주는 짧은 공유 링크 하나만 저장하고(코스, 날짜, 인원, 언어, 장소 — 이름·연락처 없음), 링크를 받은 사람은 누구나 열 수 있습니다.
 - **개인정보를 묻지도 저장하지도 않습니다.** 앱에 저장한 일정이나 질문 기록을 보지 않습니다.
 - 호출 속도 제한: 한 위치에서 1분에 60회.
 - 응답에는 물어본 결과만 들어 있습니다. 좌표·주소·장소 번호·개별 입장료 표는 없습니다. 원본 자료 파일은 밖에서 열리지 않습니다.
@@ -646,11 +705,11 @@ claude mcp list
 
 | 상태 | 항목 |
 |---|---|
-| **[라이브]** | **통합 MCP 입구** — 한국 여행(24개 지역, 270개 코스), 해외 여행(21개국, 73개 도시, 695개 코스), 입국·면세(17개국·지역)를 한 주소로: `https://tripshelf.pages.dev/mcp/all` (한 서버에 6개 도구, `get_booking_links` 포함). 위의 개별 서버 3곳은 그대로 유지. |
+| **[라이브]** | **통합 MCP 입구** — 한국 여행(24개 지역, 270개 코스), 해외 여행(21개국, 73개 도시, 695개 코스), 입국·면세(17개국·지역)를 한 주소로: `https://tripshelf.pages.dev/mcp/all` (한 서버에 7개 도구, `get_booking_links`·`build_itinerary_link` 포함). 위의 개별 서버 3곳은 그대로 유지. |
 | [준비·확장 중] | **K-beauty 테마**(테마 태그와 코스, SeoulShelf). K-pop과 K-food는 라이브. |
 | [준비·확장 중] | **입국·면세 가이드 개별 국가 페이지** — 이탈리아, 스페인, 체코, 독일, 오스트리아, 포르투갈과 각국 주요 국제공항. 현재 이 6개국은 EU 공통 규정으로만 다룹니다. TripShelf의 21개국에 맞춥니다. |
 | [준비·확장 중] | 세 사이트의 **`/changelog` 페이지** ([CHANGELOG.md](CHANGELOG.md)와 같은 내용). |
-| [계획] | 공식·예약 링크용 짧은 리다이렉트(`/go/<코드>`). |
+| **[라이브]** | 공식·예약 링크용 짧은 리다이렉트(`/go/<코드>`)와 `build_itinerary_link`가 돌려주는 짧은 일정 링크(`/s/<코드>`). |
 | 아직 MCP 도구 아님 | 항공 지연·결항·수하물 보상(웹 `/flight/`에서 제공). |
 
 ## 이 저장소

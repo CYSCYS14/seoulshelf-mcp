@@ -11,7 +11,7 @@ SeoulShelf MCP is the public Model Context Protocol layer of three free web apps
 | **Entry & Duty-Free Guide** | Duty-free allowances, customs declaration, tax refund, and flight delay compensation | https://customs-duty-guide.pages.dev/ |
 
 - Free. No sign-up, no API key, no payment.
-- Read-only. 6 tools on one endpoint (`/mcp/all`); the three individual servers stay live. Nothing is written or changed.
+- Read-only. 7 tools on one endpoint (`/mcp/all`); the three individual servers stay live. Nothing on a trip, account or booking is changed; `build_itinerary_link` only packs a plan into a short share link.
 - 9 languages: English, 한국어, 日本語, 简体中文, 繁體中文, Español, العربية (right-to-left), Français, Português (Brasil).
 - Streamable HTTP. Supported MCP protocol versions: `2026-07-28` and `2025-06-18`.
 - Every cost is an estimate in South Korean won for 2 travellers sharing one room; flights are not included.
@@ -27,13 +27,14 @@ SeoulShelf MCP is the public Model Context Protocol layer of three free web apps
 | **Cost math** | Guesses a round total, or gives none. | Splits the estimate into transport, food, accommodation and admissions. Live example, Seoul 3 days: `total_krw` 651,900 / `per_person_krw` 325,950 for 2 travellers = 27,900 + 268,000 + 284,000 + 72,000 KRW, `exchange_rate_date` 2026-12-30. Estimates exclude flights (and travel to the first city inside Korea). |
 | **Duty-free and entry rules** | Generalities from training data, possibly years out of date. | `get_duty_free_rules` returns allowances for 17 countries and regions, alcohol and tobacco limits, restricted items, the arrival or customs form, over-limit rules and VAT refund rules, with `official_sources` and `last_checked` (2026-12-22). Live output, Japan to Korea: US$800 per person, alcohol 2 L / US$400, e-liquid 20 ml, drones over 250 g need registration, plus the notice that Korea's e-Arrival Card online system is under maintenance from 14 Dec 2026 to 6 Jan 2027 (may change) and a paper card is used. Airport pickup and tax-refund counters, field-by-field arrival-card examples and the flight-delay calculator live in the linked customs-duty-guide.pages.dev web app. |
 | **Booking links** | Leaves you to search again. | `get_booking_links` returns the stays, tours and tickets in a course, day by day, with `official_url` or `official_booking_url` and, where available, a `booking_page` that lists sellers (Trip.com, Klook and others). Rows with an affiliate page carry `affiliate: true`, and the `notes` say a commission may be earned at no extra cost to the traveller. No rental cars, no live prices or availability, no claim about the cheapest seller. |
-| **Freshness and access** | Stale training memory, and tool use often needs a paid API key. | Free, read-only, no login, no API key: 6 tools on one Streamable HTTP endpoint, `https://tripshelf.pages.dev/mcp/all`, which fits Claude's single custom-connector slot on the free plan. Every response carries `data_version`, `exchange_rate_date` or `last_checked`; `llms.txt` carries `Updated: 2026-12-30`; the 2026-12-30 site audit passed 94 of 94 SEO and GEO checks. |
+| **Changes and sharing** | Re-explains changes in prose, and gives no link to the changed plan. | `build_itinerary_link` takes a course and only the days that changed (up to 4 places a day), with the start date, group size and language, and returns a short link (`/s/<code>`) that opens that exact plan in the app. |
+| **Freshness and access** | Stale training memory, and tool use often needs a paid API key. | Free, read-only, no login, no API key: 7 tools on one Streamable HTTP endpoint, `https://tripshelf.pages.dev/mcp/all`, which fits Claude's single custom-connector slot on the free plan. Every response carries `data_version`, `exchange_rate_date` or `last_checked`; `llms.txt` carries `Updated: 2026-12-30`; the 2026-12-30 (KST) site audit passed 94 of 94 SEO and GEO checks. |
 
-Everything below is live output from `POST https://tripshelf.pages.dev/mcp/all` on 2026-12-30. Costs are estimates for 2 travellers sharing one room, in KRW.
+Everything below is live output from `POST https://tripshelf.pages.dev/mcp/all` on 2026-12-30 (KST). Costs are estimates for 2 travellers sharing one room, in KRW.
 
 ---
 
-## Live tool output (2026-12-30)
+## Live tool output — 2026-12-30 (KST)
 
 ### 1. `seoulshelf_search_courses` — `{"place": "seoul", "days": 3, "lang": "en", "limit": 5}`
 
@@ -185,6 +186,54 @@ The same tool on `seoul-classic` returned both kinds of row side by side:
 
 Its `notes` say: "booking_page opens a Seoul Shelf page with affiliate booking buttons: Seoul Shelf may earn a commission, at no extra cost to the traveller. official_booking_url and official_url are not affiliate links."
 
+### 5. `build_itinerary_link` — `{"course_id": "seoul-classic", "party_size": 3, "start_date": "2027-06-10", "trip_days": 2, "days": [{"day": 1, "places": ["Gyeongbokgung", "Tosokchon samgyetang (ginseng chicken soup)", "Bukchon Hanok Village", "Gwangjang Market"]}], "lang": "en"}`
+
+```json
+{
+  "open_in_app": "https://seoulshelf-tools.pages.dev/s/FRCGQN",
+  "based_on": "Seoul in three days, the classic route",
+  "course_id": "seoul-classic",
+  "language": "en",
+  "party_size": 3,
+  "start_date": "2027-06-10",
+  "end_date": "2027-06-11",
+  "days": 2,
+  "plan": [
+    {
+      "day": 1,
+      "date": "2027-06-10",
+      "city": "Seoul",
+      "places": [
+        "Gyeongbokgung",
+        "Tosokchon samgyetang (ginseng chicken soup)",
+        "Bukchon Hanok Village",
+        "Gwangjang Market"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-06-11",
+      "city": "Seoul",
+      "places": [
+        "Changdeokgung",
+        "Myeongdong Kyoja",
+        "N Seoul Tower",
+        "Myeongdong"
+      ]
+    }
+  ],
+  "notes": [
+    "The link opens this exact plan. Seoul Shelf works out times, travel and costs for 3 travellers on these dates, per person and in total. Costs from the course tools are for 2 travellers, so do not repeat them for another group size."
+  ],
+  "source": "Seoul Shelf (https://seoulshelf-tools.pages.dev)",
+  "data_version": "2026-12-30"
+}
+```
+
+One day replaced (Day 1 gets Bukchon Hanok Village and Gwangjang Market), the trip shortened to 2 days and the party set to 3. Untouched Day 2 stays as in the course; the trip runs 2027-06-10 to 2027-06-11. The returned `open_in_app` is the short link `https://seoulshelf-tools.pages.dev/s/FRCGQN`, which answers with a 302 to the same plan in the app (`...2027-06-10.2...p3&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board`).
+
+Called with only `course_id` and `party_size`, it keeps the whole course, uses the course's example date (`2027-05-12`) and returns `https://seoulshelf-tools.pages.dev/s/WUEPSN`; the `notes` say to ask the user for the real date and call again.
+
 ---
 
 ## Servers
@@ -194,7 +243,7 @@ Its `notes` say: "booking_page opens a Seoul Shelf page with affiliate booking b
 | 1 | **SeoulShelf** (South Korea) | Live | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | 2 | **TripShelf** (travel outside Korea) | Live | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | 3 | **Entry & Duty-Free Guide** | Live | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| 4 | **SeoulShelf MCP — unified endpoint** | **[Live]** | `https://tripshelf.pages.dev/mcp/all` | 6 read-only tools in one server |
+| 4 | **SeoulShelf MCP — unified endpoint** | **[Live]** | `https://tripshelf.pages.dev/mcp/all` | 7 tools in one server (`build_itinerary_link` included) |
 
 Each live server also publishes:
 
@@ -279,6 +328,14 @@ claude mcp list
 
 `kind` is optional: `stay` returns accommodation rows only, `activity` returns tours, tickets and restaurants only. Leave it out for both.
 
+### Itinerary link (unified endpoint)
+
+| Tool | Arguments | Returns |
+|---|---|---|
+| `build_itinerary_link` | `course_id`, `party_size` (1–9), `start_date` (`YYYY-MM-DD`), `trip_days` (1–14), `days` (only the days that changed: `{ "day": 1, "places": [...] }`, up to 4 places a day, at most 14 days), `lang` | A short link (`open_in_app`, `https://…/s/<code>`) that opens the changed plan in the app, with the resolved `start_date` and `end_date`, `plan` (each day's city and places in visiting order), `notes`, and `closed_on_the_day` warnings where a place is shut on the chosen date |
+
+Start from a `course_id` returned by `seoulshelf_search_courses` or `tripshelf_search_courses` and send only the days that changed; days left out stay as in the course. `trip_days` shorter drops the last days, longer needs days for the added ones. `party_size` is the number of travellers (ask the user when not stated). Places must be ones the app knows (names from `get_course_detail` work, in any supported language), all in one city per day. The link can be opened by anyone who has it: tell the user, and do not put names, contacts or other personal details in any field.
+
 `lang` on all tools: `en`, `ko`, `ja`, `zh-CN`, `zh-TW`, `es`, `ar`, `fr`, `pt`.
 
 Give `place`, `theme` or both to the search tools; `place` works in any of the 9 languages (`Seoul`, `서울`, `Tokyo`, `도쿄`, `東京`). `days`, `max_krw_per_person`, `no_rental_car` and `limit` are optional; with neither a place nor a theme the tool answers with the list of covered places.
@@ -289,7 +346,7 @@ Every cost comes as three numbers: `total_krw` for 2 travellers sharing one room
 
 ### What the links in a response do
 
-Every result carries an `open_in_app` URL. It opens the same course or route in the free web app, where dates, group size and stops can be changed. Links from the MCP carry `utm_source=mcp&utm_medium=ai_mcp`.
+Every result carries an `open_in_app` URL. It opens the same course or route in the free web app, where dates, group size and stops can be changed. Links from the MCP carry `utm_source=mcp&utm_medium=ai_mcp`, and links from the unified endpoint (`/mcp/all`) also carry `utm_campaign=mcp_all`. `build_itinerary_link` returns a short link (`/s/<code>`) that redirects to that plan in the app with the same parameters.
 
 Booking links are labelled by type:
 
@@ -360,7 +417,7 @@ The Entry & Duty-Free Guide takes the country and airport you leave from and the
 - The apps and the MCP tools work in **9 languages**; `lang` chooses the language of names, rules and links.
 - **No account and no app install** are needed to view a plan. A plan saved in the app stays in the browser.
 - The apps and MCP servers are **free**.
-- **Daily update log**: [CHANGELOG.md](CHANGELOG.md) in this repository lists only what a traveller can notice — new regions, cities and courses; changed duty-free rules, fares and exchange rates; replaced broken links; fixed errors — 1 to 3 lines per day. A `/changelog` page on the three sites is in progress.
+- **Daily update log**: [CHANGELOG.md](CHANGELOG.md) in this repository lists only what a traveller can notice — new regions, cities and courses; changed duty-free rules, fares and exchange rates; replaced broken links; fixed errors — up to 4 lines per day. A `/changelog` page on the three sites is in progress.
 - **Instant connect.** No account, no install, no API key and no payment: the `/connect/` pages have a copy button for each client and a "try it now" example prompt.
 
 ### 9. What the free app adds when the plan opens (not MCP tools)
@@ -378,7 +435,7 @@ The servers return the plan; the free app it opens in adds these:
 
 ## Worked examples
 
-All responses below are real output from the live servers on 2026-12-29; the section near the top has the 2026-12-30 output. Links and URLs are shortened to `...` where noted.
+All responses below are real output from the live servers on 2026-12-29 (KST); the section near the top has the 2026-12-30 (KST) output. Links and URLs are shortened to `...` where noted.
 
 ### Example 1. Seoul, 2 nights 3 days, K-pop theme
 
@@ -609,13 +666,15 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 ---
 
-## Coverage (as of 2026-12-30)
+## Coverage — as of 2026-12-30 (KST)
 
 | App | Coverage | Courses / content | Extras |
 |---|---|---|---|
 | **SeoulShelf** | 24 regions of Korea: Seoul, Busan, Jeju, Gyeongju, Andong, Jeonju, Gangneung, Sokcho, Suwon, Incheon (with Ganghwa), Daejeon, Daegu, Yeosu, Tongyeong, Geoje, Mokpo, Chuncheon, Danyang, Gunsan, Damyang, Pohang, Yangyang, Pyeongchang, Ulleungdo | 270 ready-made courses (264 within one region, 6 joining several regions) | 8 calculators |
 | **TripShelf** | 21 countries, 73 cities: Vietnam, Japan, China, Taiwan, Philippines, Laos, Thailand, Singapore, Hong Kong, France, Italy, Spain, Czechia, Germany, Switzerland, Austria, Portugal, United States, Canada, United Kingdom, Australia (plus a multi-country Europe guide) | 695 ready-made courses | 19 countries and 45 transit passes with break-even; 7 calculators |
 | **Entry & Duty-Free Guide** | 17 countries and regions: Korea, Japan, China, Taiwan, Hong Kong, Thailand, Vietnam, Philippines, Singapore, Laos, United States, Canada, United Kingdom, Australia, European Union, France, Switzerland | Five-step guide, airports with scheduled international flights, form examples, duty and refund calculators | Flight compensation tab: EU261, UK261, Korea, US DOT, Canada APPR, Montreal Convention |
+
+Under the hood, the open POI bundle covers 117 city datasets; the TripShelf city selector and the courses above use the 73 verified cities.
 
 **SeoulShelf's 8 calculators:** Climate Card or T-money · Incheon Airport to Seoul and fares · daily budget · eSIM or pocket Wi-Fi · late-night taxi or night bus · shoe and clothing sizes, 220 V sockets · tax refund on shopping · Seoul to Busan, Gyeongju or Jeju (train, express bus, flight).
 
@@ -635,7 +694,7 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 ## Privacy and safety
 
-- **Read-only, no sign-in, no API key.** The servers return information and links only; no tool writes, books or pays.
+- **Read-only, no sign-in, no API key.** The servers return information and links only; no tool books or pays. `build_itinerary_link` stores only the short share link it returns (course, dates, group size, language, places — no names or contacts), and anyone who has that link can open it.
 - **No personal data is asked for or stored.** The servers do not see plans saved in the app or a user's chat history.
 - Rate limit: 60 requests per minute per client location.
 - Responses contain only the lookups asked for: no coordinates, addresses, place IDs or individual fee tables. Raw data files are not served.
@@ -645,11 +704,11 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 | Status | Item |
 |---|---|
-| **[Live]** | **Unified MCP endpoint** — one URL for Korea travel (24 regions, 270 courses), outbound travel (21 countries, 73 cities, 695 courses) and entry and duty-free (17 countries and regions): `https://tripshelf.pages.dev/mcp/all` (6 tools in one server, including `get_booking_links`). The three individual servers above stay live. |
+| **[Live]** | **Unified MCP endpoint** — one URL for Korea travel (24 regions, 270 courses), outbound travel (21 countries, 73 cities, 695 courses) and entry and duty-free (17 countries and regions): `https://tripshelf.pages.dev/mcp/all` (7 tools in one server, including `get_booking_links` and `build_itinerary_link`). The three individual servers above stay live. |
 | [In progress] | **K-beauty theme** (theme tag and courses) in SeoulShelf (K-pop and K-food are live). |
 | [In progress] | **Entry & Duty-Free Guide: individual country pages** for Italy, Spain, Czechia, Germany, Austria and Portugal (with each country's major international airports), matching the 21 countries of TripShelf. These six are currently covered by the general EU rules only. |
 | [In progress] | **`/changelog` page** on the three sites, matching [CHANGELOG.md](CHANGELOG.md). |
-| [Planned] | Short redirect links (`/go/<code>`) for official and booking links. |
+| **[Live]** | Short redirect links (`/go/<code>`) for official and booking links, and short plan links (`/s/<code>`) from `build_itinerary_link`. |
 | Not yet an MCP tool | Flight delay, cancellation and baggage compensation (live on the web at `/flight/`). |
 
 ## This repository

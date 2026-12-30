@@ -6,7 +6,7 @@ Calls the free, read-only, no-sign-in MCP endpoint over Streamable HTTP:
 
 What it does
   1. initialize               - opens an MCP session
-  2. tools/list               - lists the 6 tools the server offers
+  2. tools/list               - lists the 7 tools the server offers
   3. seoulshelf_search_courses - 3-day Seoul courses (English), up to 3
   4. get_duty_free_rules       - Japan -> Korea allowances and entry form
 

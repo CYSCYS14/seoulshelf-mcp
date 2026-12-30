@@ -1,8 +1,8 @@
 # SeoulShelf MCP examples
 
 Three small, MIT-licensed demo files for the free, read-only, no-sign-in MCP endpoint:
-`https://tripshelf.pages.dev/mcp/all` (6 tools on one Streamable HTTP server: Korea travel,
-travel abroad, duty-free rules and booking links).
+`https://tripshelf.pages.dev/mcp/all` (7 tools on one Streamable HTTP server: Korea travel,
+travel abroad, duty-free rules, booking links and itinerary share links).
 
 | File | Needs | What it calls |
 |---|---|---|
