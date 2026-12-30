@@ -26,7 +26,7 @@ SeoulShelf MCP is the public Model Context Protocol layer of three free web apps
 | 1 | **SeoulShelf** (South Korea) | Live | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | 2 | **TripShelf** (travel outside Korea) | Live | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | 3 | **Entry & Duty-Free Guide** | Live | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| 4 | **SeoulShelf MCP — unified endpoint** | **[Coming Soon]** | one URL for all three tool sets (to be announced) | all tools in one server |
+| 4 | **SeoulShelf MCP — unified endpoint** | **[Live]** | `https://tripshelf.pages.dev/mcp/all` | 5 read-only tools in one server |
 
 Each live server also publishes:
 

@@ -38,7 +38,7 @@ This card is documentation for the live MCP servers. No model weights, datasets 
 | SeoulShelf (South Korea) | Live | `https://seoulshelf-tools.pages.dev/mcp` | `seoulshelf_search_courses`, `seoulshelf_get_course_detail` |
 | TripShelf (travel outside Korea) | Live | `https://tripshelf.pages.dev/mcp` | `tripshelf_search_courses`, `tripshelf_get_course_detail` |
 | Entry & Duty-Free Guide | Live | `https://customs-duty-guide.pages.dev/mcp` | `get_duty_free_rules` |
-| SeoulShelf MCP — unified endpoint | **[Coming Soon]** | one URL for all three tool sets (to be announced) | all tools in one server |
+| SeoulShelf MCP — unified endpoint | **[Live]** | `https://tripshelf.pages.dev/mcp/all` | 5 read-only tools in one server |
 
 Setup pages: `https://seoulshelf-tools.pages.dev/connect/`, `https://tripshelf.pages.dev/connect/`, `https://customs-duty-guide.pages.dev/connect/`.
 OpenAPI 3.1.0: `/openapi.json` on each site.
