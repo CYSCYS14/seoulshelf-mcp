@@ -1,5 +1,7 @@
 # SeoulShelf MCP (한국어)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cyscys14-seoulshelf-mcp-045f2b13/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cyscys14-seoulshelf-mcp-045f2b13)
+
 **AI 비서가 SeoulShelf 플래너와 같은 자료로 일정을 짜도록 돕는 무료 읽기 전용 MCP 서버입니다. 하루 단위 시간표, 구간별 이동 수단과 예상 이동 시간, 비용 내역, 공식·예약 링크, 그리고 출국과 귀국 때의 면세·세관 규정까지 돌려줍니다.**
 
 SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층입니다.

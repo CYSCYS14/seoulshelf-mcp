@@ -1,5 +1,7 @@
 # SeoulShelf MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cyscys14-seoulshelf-mcp-045f2b13/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cyscys14-seoulshelf-mcp-045f2b13)
+
 **Free, read-only MCP servers that let an AI assistant plan a trip from the same data as the SeoulShelf trip planners: day-by-day schedules with estimated travel time and mode between stops, cost breakdowns, official and booking links, and the duty-free and customs rules for the way there and back.**
 
 SeoulShelf MCP is the public Model Context Protocol layer of three free web apps:
