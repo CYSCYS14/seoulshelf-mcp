@@ -24,17 +24,17 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
 | | 도구 없는 일반 AI | SeoulShelf MCP (`/mcp/all`) |
 |---|---|---|
 | **이동과 영업시간** | 그럴듯한 동선을 지어내고 시간은 대충 넘기며, 쉬는 날인 궁궐에 보내기도 합니다. | 장소마다 `start`·`end` 시각, 아는 곳의 `opening_hours`, 앞 장소에서 오는 `travel_from_previous { mode, minutes }`(도보·대중교통·택시·차)가 돌아옵니다. 구간 시간은 거리와 수단으로 어림한 값이고, 노선 번호·환승·막차는 도구 응답에 없습니다. `open_in_app` 링크로 열리는 무료 웹앱에서 구간마다 지도 길찾기(네이버지도·카카오맵·구글 지도)와 택시 버튼을 씁니다. |
-| **비용 계산** | 대략의 총액을 짐작하거나 아예 주지 않습니다. | 교통·식비·숙박·입장·체험으로 나눠 돌려줍니다. 라이브 예시, 서울 3일: 2명 기준 `total_krw` 651,900 / `per_person_krw` 325,950 = 27,900 + 268,000 + 284,000 + 72,000원, `exchange_rate_date` 2026-12-30. 항공권(한국 일정은 첫 도시까지 가는 교통비)은 빠진 어림값입니다. |
+| **비용 계산** | 대략의 총액을 짐작하거나 아예 주지 않습니다. | 교통·식비·숙박·입장·체험으로 나눠 돌려줍니다. 라이브 예시, 서울 3일: 2명 기준 `total_krw` 651,900 / `per_person_krw` 325,950 = 27,900 + 268,000 + 284,000 + 72,000원, `exchange_rate_date` 2026-12-31. 항공권(한국 일정은 첫 도시까지 가는 교통비)은 빠진 어림값입니다. |
 | **면세·입국 규정** | 학습 시점에 머문 두루뭉술한 일반론. | `get_duty_free_rules`가 17개국·지역의 면세 한도, 술·담배 한도, 반입 제한 품목, 입국·세관 신고서, 한도 초과 규정, 택스리펀 규정을 `official_sources`·`last_checked`(2026-12-22)와 함께 돌려줍니다. 라이브 일본 출발·한국 도착 응답: 1인 US$800, 술 2L / US$400, 전자담배 액상 20ml, 드론 250g 초과 시 등록 — 그리고 2026-12-14~2027-01-06(변동 가능)에는 한국 전자입국신고(e-Arrival Card) 온라인 시스템이 점검 중이라 종이 입국신고서를 쓴다는 안내까지. 공항 인도장·환급 창구, 신고서 칸별 작성 예시, 항공 지연 보상 계산기는 링크로 열리는 customs-duty-guide.pages.dev 웹앱에 있습니다. |
 | **예약 링크** | 다시 검색하라고 합니다. | `get_booking_links`가 한 코스의 숙소·투어·티켓을 날짜별로, `official_url`·`official_booking_url`과 함께, 있는 경우 판매처를 모은 `booking_page`(트립닷컴·클룩 등)로 돌려줍니다. 제휴 페이지가 있는 행에는 `affiliate: true`가 붙고, `notes`에 여행자에게 추가 비용 없이 수수료를 받을 수 있다고 적습니다. 렌터카는 없고, 실시간 가격·예약 가능 여부나 최저가 보장은 없습니다. |
 | **변경과 공유** | 바꾼 내용을 말로 다시 풀어 주고, 바뀐 일정을 여는 링크는 주지 않습니다. | `build_itinerary_link`는 코스와 바뀐 날만(하루 최대 4곳) 받아 시작일·인원·언어와 함께 그 일정을 정확히 여는 짧은 링크(`/s/<코드>`)를 돌려줍니다. |
-| **최신성과 접근** | 학습 시점에 머문 기억, 도구를 쓰려면 유료 API 키가 필요한 경우가 많습니다. | 무료·읽기 전용·로그인 없음·API 키 없음: Streamable HTTP 주소 하나(`https://tripshelf.pages.dev/mcp/all`)에 도구 7개, Claude 무료 요금제의 커스텀 커넥터 한 자리에 들어갑니다. 응답마다 `data_version`·`exchange_rate_date` 또는 `last_checked`가 붙고, `llms.txt`에는 `Updated: 2026-12-30`, 2026-12-30 (KST) 사이트 점검은 SEO·GEO 94개 항목을 모두 통과했습니다. |
+| **최신성과 접근** | 학습 시점에 머문 기억, 도구를 쓰려면 유료 API 키가 필요한 경우가 많습니다. | 무료·읽기 전용·로그인 없음·API 키 없음: Streamable HTTP 주소 하나(`https://tripshelf.pages.dev/mcp/all`)에 도구 7개, Claude 무료 요금제의 커스텀 커넥터 한 자리에 들어갑니다. 응답마다 `data_version`·`exchange_rate_date` 또는 `last_checked`가 붙고, `llms.txt`에는 `Updated: 2026-12-31 (KST)`, 2026-12-31 (KST) 사이트 점검은 6개 앱 SEO·GEO 113개 항목 중 112개를 통과했습니다(경고 1건: 트립쉘프 홈 확인 날짜가 아직 2026-12-08). |
 
-아래 값은 모두 2026-12-30 (KST)에 `POST https://tripshelf.pages.dev/mcp/all`을 라이브로 호출한 출력입니다. 비용은 2명이 1실을 쓰는 기준의 원화 어림값입니다.
+아래 값은 모두 2026-12-31 (KST)에 `POST https://tripshelf.pages.dev/mcp/all`을 라이브로 호출한 출력입니다. 비용은 2명이 1실을 쓰는 기준의 원화 어림값입니다.
 
 ---
 
-## 라이브 도구 출력 — 2026-12-30 (KST)
+## 라이브 도구 출력 — 2026-12-31 (KST)
 
 ### 1. `seoulshelf_search_courses` — `{"place": "seoul", "days": 3, "lang": "en", "limit": 5}`
 
@@ -55,7 +55,7 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
     "total_usd_approx": 489,
     "travellers": 2
   },
-  "open_in_app": "https://seoulshelf-tools.pages.dev/?pl=seoul.2027-05-12.3.gbg-tosokchon-gwangjang-cheonggye-cdg-myeongdonggyoja-nseoul-myeongdong-jm-jangchungjokbal-seongsu-banpo&lang=en&utm_source=mcp&utm_medium=ai_mcp#board"
+  "open_in_app": "https://seoulshelf-tools.pages.dev/?pl=seoul.2027-05-12.3.gbg-tosokchon-gwangjang-cheonggye-cdg-myeongdonggyoja-nseoul-myeongdong-jm-jangchungjokbal-seongsu-banpo&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board"
 }
 ```
 
@@ -114,16 +114,16 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
   "nights": 2,
   "themes": ["family"],
   "estimated_cost": {
-    "total_krw": 1161862,
-    "per_person_krw": 580931,
+    "total_krw": 1162152,
+    "per_person_krw": 581076,
     "total_usd_approx": 872,
     "travellers": 2
   },
-  "open_in_app": "https://tripshelf.pages.dev/?country=jp&preset=tokyo-family3&start=2027-05-12&lang=en&utm_source=mcp&utm_medium=ai_mcp#board"
+  "open_in_app": "https://tripshelf.pages.dev/?country=jp&preset=tokyo-family3&start=2027-05-12&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board"
 }
 ```
 
-응답 필드: `data_version: "2026-12-30"`, `exchange_rate_date: "2026-12-30"`.
+응답 필드: `data_version: "2026-12-31"`, `exchange_rate_date: "2026-12-31"`.
 
 ### 3. `get_duty_free_rules` — `{"from": "jp", "to": "kr", "lang": "en"}`
 
@@ -171,7 +171,7 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
   "notes": [
     "Live prices and availability are not included, and this tool does not know which seller is cheapest. Open booking_page to see the listed sellers, and official_booking_url or official_url to check the official price."
   ],
-  "data_version": "2026-12-30"
+  "data_version": "2026-12-31"
 }
 ```
 
@@ -222,15 +222,29 @@ SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층�
       ]
     }
   ],
+  "estimated_cost": {
+    "per_person_krw": 221100,
+    "total_krw": 663300,
+    "total_usd_approx": 498,
+    "travellers": 3
+  },
+  "cost_breakdown_krw": {
+    "transport": 34300,
+    "food": 240000,
+    "accommodation": 284000,
+    "admissions_and_tours": 105000
+  },
+  "cost_note": "Estimate for this plan, these dates and 3 travellers sharing 2 rooms, in South Korean won. Give both the cost per person and the total. Travel to the first city and home is not included. For another group size, call again with that party_size: rooms and taxis do not scale per person.",
   "notes": [
-    "The link opens this exact plan. Seoul Shelf works out times, travel and costs for 3 travellers on these dates, per person and in total. Costs from the course tools are for 2 travellers, so do not repeat them for another group size."
+    "The link opens this exact plan in Seoul Shelf, with the same cost per person and in total. The user can change dates, group size and places there."
   ],
   "source": "Seoul Shelf (https://seoulshelf-tools.pages.dev)",
-  "data_version": "2026-12-30"
+  "data_version": "2026-12-31",
+  "exchange_rate_date": "2026-12-31"
 }
 ```
 
-1일차만 바꾸고(경복궁·토속촌·북촌한옥마을·광장시장) 일정을 2일로 줄이고 인원을 3명으로 바꾼 호출입니다. 손대지 않은 2일차는 코스 그대로이고, 일정은 2027-06-10~2027-06-11입니다. 돌려받은 `open_in_app`은 짧은 링크 `https://seoulshelf-tools.pages.dev/s/FRCGQN`이고, 302로 앱의 같은 일정(`...2027-06-10.2...p3&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board`)을 엽니다.
+1일차만 바꾸고(경복궁·토속촌·북촌한옥마을·광장시장) 일정을 2일로 줄이고 인원을 3명으로 바꾼 호출입니다. 손대지 않은 2일차는 코스 그대로이고, 일정은 2027-06-10~2027-06-11입니다. 응답에는 그 인원·날짜 기준 어림 비용도 함께 옵니다: `estimated_cost` 1인 221,100원 / 3명 합계 663,300원(`total_usd_approx` 498, `cost_breakdown_krw` 교통 34,300 + 식비 240,000 + 숙박 284,000 + 입장·체험 105,000원). 돌려받은 `open_in_app`은 짧은 링크 `https://seoulshelf-tools.pages.dev/s/FRCGQN`이고, 302로 앱의 같은 일정(`...2027-06-10.2...p3&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board`)을 엽니다.
 
 `course_id`와 `party_size`만 넣고 부르면 코스 전체를 그대로 두고 코스의 예시 날짜(`2027-05-12`)를 쓰며 `https://seoulshelf-tools.pages.dev/s/WUEPSN`을 돌려줍니다. 실제 날짜를 물어 다시 부르라고 `notes`에 적혀 있습니다.
 
@@ -333,7 +347,7 @@ claude mcp list
 
 | 도구 | 인자 | 돌려주는 것 |
 |---|---|---|
-| `build_itinerary_link` | `course_id`, `party_size`(1~9), `start_date`(`YYYY-MM-DD`), `trip_days`(1~14), `days`(바뀐 날만: `{ "day": 1, "places": [...] }`, 하루 최대 4곳, 최대 14일), `lang` | 바뀐 일정을 앱에서 여는 짧은 링크(`open_in_app`, `https://…/s/<코드>`), 확정된 `start_date`·`end_date`, `plan`(날마다 도시와 방문 순서대로의 장소), `notes`, 고른 날짜에 쉬는 중인 장소가 있으면 `closed_on_the_day` 안내 |
+| `build_itinerary_link` | `course_id`, `party_size`(1~9), `start_date`(`YYYY-MM-DD`), `trip_days`(1~14), `days`(바뀐 날만: `{ "day": 1, "places": [...] }`, 하루 최대 4곳, 최대 14일), `lang` | 바뀐 일정을 앱에서 여는 짧은 링크(`open_in_app`, `https://…/s/<코드>`), 확정된 `start_date`·`end_date`, `plan`(날마다 도시와 방문 순서대로의 장소), `notes`, 그 인원·날짜 기준 어림 비용 `estimated_cost`·`cost_breakdown_krw`·`cost_note`, 고른 날짜에 쉬는 중인 장소가 있으면 `closed_on_the_day` 안내 |
 
 `seoulshelf_search_courses`나 `tripshelf_search_courses`가 돌려준 `course_id`에서 시작해 바뀐 날만 보냅니다. 빠진 날은 코스 그대로입니다. `trip_days`를 줄이면 뒤 날이 빠지고, 늘이면 늘린 날의 `days`를 보내야 합니다. `party_size`는 여행 인원입니다(정해지지 않았으면 사용자에게 묻습니다). 장소는 앱이 아는 곳이어야 하고(`get_course_detail`의 이름을 지원 9개 언어 그대로 쓰면 됩니다), 하루의 장소는 한 도시 안이어야 합니다. 링크를 받은 사람은 누구나 열 수 있으니 사용자에게 알리고, 이름·연락처 같은 개인정보는 어느 필드에도 넣지 않습니다.
 
@@ -436,7 +450,7 @@ claude mcp list
 
 ## 실전 사용 예시
 
-아래 응답은 모두 2026-12-29 (KST) 라이브 서버가 실제로 돌려준 값입니다. 2026-12-30 (KST) 출력은 맨 위 절에 있습니다. 긴 주소는 `...`로 줄였습니다.
+아래 응답은 모두 2026-12-29 (KST) 라이브 서버가 실제로 돌려준 값입니다. 2026-12-31 (KST) 출력은 맨 위 절에 있습니다. 긴 주소는 `...`로 줄였습니다.
 
 ### 예시 1. 서울 2박 3일, K-pop 테마
 
@@ -667,7 +681,7 @@ claude mcp list
 
 ---
 
-## 다루는 범위 — 2026-12-30 (KST) 기준
+## 다루는 범위 — 2026-12-31 (KST) 기준
 
 | 앱 | 범위 | 코스·내용 | 추가 |
 |---|---|---|---|

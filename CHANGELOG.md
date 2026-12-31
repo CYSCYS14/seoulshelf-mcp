@@ -5,6 +5,13 @@ Traveller-visible changes to SeoulShelf, TripShelf, Entry & Duty-Free Guide and 
 Only things a traveller can notice are listed: new regions, cities and courses; changed duty-free rules, fares and exchange rates; replaced broken booking links; fixed errors. Internal code, infrastructure, security and operations notes are not listed.
 Up to four lines per day, date in KST (Asia/Seoul). The same entries are planned to appear at `/changelog` on the three sites (in progress).
 
+## 2026-12-31 (KST)
+
+- The `/connect/` setup pages of SeoulShelf, TripShelf and Entry & Duty-Free Guide now open in Simplified or Traditional Chinese with `?lang=cn` and `?lang=tw`. `llms.txt` on all six apps now shows its update date with the Korea time zone (`Updated: 2026-12-31 (KST)`), and SeoulShelf's share preview now reads 24 regions and 270 itineraries (was 264).
+- TripShelf: Korean text left on the English first screen is translated, the check date on the first screen reads 2026.12.31 (KST), and the Osaka 1-day ticket example now shows the Enjoy Eco Card price (¥820 on weekdays, ¥620 on weekends and holidays). AI answers in other languages no longer mix in Korean; the Paris park name and the "1 night" button under an AI answer are translated (#278, #283, #284).
+- TripShelf and the other apps' daily check: 125 links that were broken or led to gambling pages were fixed or removed, two Paris restaurants no longer appear on days they are closed, and an alert that lingered after a language change is fixed. Entry & Duty-Free Guide: the Hong Kong pages now say who has to pre-register, and broken booking links in TripShelf AI answers are fixed (#272, #273, #282).
+- WhereIsMyHome: a judgement that showed only "확인 필요" even when every condition was filled now shows as apply-able. SeoulShelf: the cost comparison now names the trip dates behind the total and the N Seoul Tower closure period (#267, #281).
+
 ## 2026-12-30 (KST)
 
 - A sixth MCP tool is live on the unified endpoint (`https://tripshelf.pages.dev/mcp/all`): `get_booking_links` lists the stays, tours and tickets of any SeoulShelf or TripShelf course by day, with `official_url` or `official_booking_url` and, where available, a `booking_page` listing sellers (rows with an affiliate page carry `affiliate: true`; no extra cost to the traveller). Stays, tours and tickets only — no rental cars, no live prices or availability.
