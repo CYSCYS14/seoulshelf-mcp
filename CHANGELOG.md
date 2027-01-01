@@ -5,6 +5,13 @@ Traveller-visible changes to SeoulShelf, TripShelf, Entry & Duty-Free Guide and 
 Only things a traveller can notice are listed: new regions, cities and courses; changed duty-free rules, fares and exchange rates; replaced broken booking links; fixed errors. Internal code, infrastructure, security and operations notes are not listed.
 Up to four lines per day, date in KST (Asia/Seoul). The same entries are planned to appear at `/changelog` on the three sites (in progress).
 
+## 2027-01-01 (KST)
+
+- TripShelf: AI answers in Japanese no longer end with the same follow-up question twice, nightly rates in Japanese and Portuguese answers use the right unit, Korean answers give rates in won (for example 1박 340,000원), and data rows inside answers read as sentences instead of raw column separators (#285, #291).
+- SeoulShelf and TripShelf: booking links in AI answers now open the stay, ticket or tour named on that line — including the Bangkok, Chiang Mai and Phuket stays whose booking buttons opened a different hotel — and links cut at the character limit no longer appear as text (#292, #293).
+- TripShelf: the Queenstown list now reads 82 places, matching the city data (#289).
+- The four public MCP endpoints now keep anonymous call totals — call type, tool name and language only; no IP address, arguments or results. PR #294 merged on 2027-01-01; at the 10:20 KST check the deployment was still pending.
+
 ## 2026-12-31 (KST)
 
 - The `/connect/` setup pages of SeoulShelf, TripShelf and Entry & Duty-Free Guide now open in Simplified or Traditional Chinese with `?lang=cn` and `?lang=tw`. `llms.txt` on all six apps now shows its update date with the Korea time zone (`Updated: 2026-12-31 (KST)`), and SeoulShelf's share preview now reads 24 regions and 270 itineraries (was 264).

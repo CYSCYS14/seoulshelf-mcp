@@ -24,17 +24,17 @@ SeoulShelf MCP is the public Model Context Protocol layer of three free web apps
 | | Plain AI, no tools | SeoulShelf MCP (`/mcp/all`) |
 |---|---|---|
 | **Transit and opening hours** | Writes a plausible route with vague timing, and can send you to a palace on its closing day. | Every stop comes back with `start` and `end` times, `opening_hours` where known, and `travel_from_previous { mode, minutes }` (walk, transit, taxi or car). Time between stops is an estimate by distance and mode; line numbers, transfers and last trains are not in the tool output. The `open_in_app` link opens the same plan in the free web app, where each leg has map directions (Naver Map, KakaoMap, Google Maps) and taxi buttons. |
-| **Cost math** | Guesses a round total, or gives none. | Splits the estimate into transport, food, accommodation and admissions. Live example, Seoul 3 days: `total_krw` 651,900 / `per_person_krw` 325,950 for 2 travellers = 27,900 + 268,000 + 284,000 + 72,000 KRW, `exchange_rate_date` 2026-12-31. Estimates exclude flights (and travel to the first city inside Korea). |
+| **Cost math** | Guesses a round total, or gives none. | Splits the estimate into transport, food, accommodation and admissions. Live example, Seoul 3 days: `total_krw` 651,900 / `per_person_krw` 325,950 for 2 travellers = 27,900 + 268,000 + 284,000 + 72,000 KRW, `exchange_rate_date` 2027-01-01. Estimates exclude flights (and travel to the first city inside Korea). |
 | **Duty-free and entry rules** | Generalities from training data, possibly years out of date. | `get_duty_free_rules` returns allowances for 17 countries and regions, alcohol and tobacco limits, restricted items, the arrival or customs form, over-limit rules and VAT refund rules, with `official_sources` and `last_checked` (2026-12-22). Live output, Japan to Korea: US$800 per person, alcohol 2 L / US$400, e-liquid 20 ml, drones over 250 g need registration, plus the notice that Korea's e-Arrival Card online system is under maintenance from 14 Dec 2026 to 6 Jan 2027 (may change) and a paper card is used. Airport pickup and tax-refund counters, field-by-field arrival-card examples and the flight-delay calculator live in the linked customs-duty-guide.pages.dev web app. |
 | **Booking links** | Leaves you to search again. | `get_booking_links` returns the stays, tours and tickets in a course, day by day, with `official_url` or `official_booking_url` and, where available, a `booking_page` that lists sellers (Trip.com, Klook and others). Rows with an affiliate page carry `affiliate: true`, and the `notes` say a commission may be earned at no extra cost to the traveller. No rental cars, no live prices or availability, no claim about the cheapest seller. |
 | **Changes and sharing** | Re-explains changes in prose, and gives no link to the changed plan. | `build_itinerary_link` takes a course and only the days that changed (up to 4 places a day), with the start date, group size and language, and returns a short link (`/s/<code>`) that opens that exact plan in the app. |
-| **Freshness and access** | Stale training memory, and tool use often needs a paid API key. | Free, read-only, no login, no API key: 7 tools on one Streamable HTTP endpoint, `https://tripshelf.pages.dev/mcp/all`, which fits Claude's single custom-connector slot on the free plan. Every response carries `data_version`, `exchange_rate_date` or `last_checked`; `llms.txt` carries `Updated: 2026-12-31 (KST)`; the 2026-12-31 (KST) site audit (113 SEO and GEO checks across the six apps) passed 112, with one warning on the TripShelf home-page check date (2026-12-08). |
+| **Freshness and access** | Stale training memory, and tool use often needs a paid API key. | Free, read-only, no login, no API key: 7 tools on one Streamable HTTP endpoint, `https://tripshelf.pages.dev/mcp/all`, which fits Claude's single custom-connector slot on the free plan. Every response carries `data_version`, `exchange_rate_date` or `last_checked`; `llms.txt` carries `Updated: 2027-01-01 (KST)`; the 2027-01-01 (KST) site audit (113 SEO and GEO checks across the six apps) passed 112, with one warning on the TripShelf home-page check date (2026-12-08). |
 
-Everything below is live output from `POST https://tripshelf.pages.dev/mcp/all` on 2026-12-31 (KST). Costs are estimates for 2 travellers sharing one room, in KRW.
+Everything below is live output from `POST https://tripshelf.pages.dev/mcp/all` on 2027-01-01 (KST). Costs are estimates for 2 travellers sharing one room, in KRW.
 
 ---
 
-## Live tool output — 2026-12-31 (KST)
+## Live tool output — 2027-01-01 (KST)
 
 ### 1. `seoulshelf_search_courses` — `{"place": "seoul", "days": 3, "lang": "en", "limit": 5}`
 
@@ -52,7 +52,7 @@ Everything below is live output from `POST https://tripshelf.pages.dev/mcp/all` 
   "estimated_cost": {
     "total_krw": 651900,
     "per_person_krw": 325950,
-    "total_usd_approx": 489,
+    "total_usd_approx": 490,
     "travellers": 2
   },
   "open_in_app": "https://seoulshelf-tools.pages.dev/?pl=seoul.2027-05-12.3.gbg-tosokchon-gwangjang-cheonggye-cdg-myeongdonggyoja-nseoul-myeongdong-jm-jangchungjokbal-seongsu-banpo&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board"
@@ -114,16 +114,16 @@ and 12 stops across 3 days, each with times, `opening_hours` and `travel_from_pr
   "nights": 2,
   "themes": ["family"],
   "estimated_cost": {
-    "total_krw": 1162152,
-    "per_person_krw": 581076,
-    "total_usd_approx": 872,
+    "total_krw": 1161724,
+    "per_person_krw": 580862,
+    "total_usd_approx": 873,
     "travellers": 2
   },
   "open_in_app": "https://tripshelf.pages.dev/?country=jp&preset=tokyo-family3&start=2027-05-12&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board"
 }
 ```
 
-Response fields: `data_version: "2026-12-31"`, `exchange_rate_date: "2026-12-31"`.
+Response fields: `data_version: "2027-01-01"`, `exchange_rate_date: "2027-01-01"`.
 
 ### 3. `get_duty_free_rules` — `{"from": "jp", "to": "kr", "lang": "en"}`
 
@@ -171,7 +171,7 @@ Excerpt:
   "notes": [
     "Live prices and availability are not included, and this tool does not know which seller is cheapest. Open booking_page to see the listed sellers, and official_booking_url or official_url to check the official price."
   ],
-  "data_version": "2026-12-31"
+  "data_version": "2027-01-01"
 }
 ```
 
@@ -225,7 +225,7 @@ Its `notes` say: "booking_page opens a Seoul Shelf page with affiliate booking b
   "estimated_cost": {
     "per_person_krw": 221100,
     "total_krw": 663300,
-    "total_usd_approx": 498,
+    "total_usd_approx": 499,
     "travellers": 3
   },
   "cost_breakdown_krw": {
@@ -239,12 +239,12 @@ Its `notes` say: "booking_page opens a Seoul Shelf page with affiliate booking b
     "The link opens this exact plan in Seoul Shelf, with the same cost per person and in total. The user can change dates, group size and places there."
   ],
   "source": "Seoul Shelf (https://seoulshelf-tools.pages.dev)",
-  "data_version": "2026-12-31",
-  "exchange_rate_date": "2026-12-31"
+  "data_version": "2027-01-01",
+  "exchange_rate_date": "2027-01-01"
 }
 ```
 
-One day replaced (Day 1 gets Bukchon Hanok Village and Gwangjang Market), the trip shortened to 2 days and the party set to 3. Untouched Day 2 stays as in the course; the trip runs 2027-06-10 to 2027-06-11. The response also gives the estimate for this group and dates: `estimated_cost` 221,100 KRW per person / 663,300 KRW total for 3 travellers (`total_usd_approx` 498; `cost_breakdown_krw` transport 34,300 + food 240,000 + accommodation 284,000 + admissions and tours 105,000). The returned `open_in_app` is the short link `https://seoulshelf-tools.pages.dev/s/FRCGQN`, which answers with a 302 to the same plan in the app (`...2027-06-10.2...p3&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board`).
+One day replaced (Day 1 gets Bukchon Hanok Village and Gwangjang Market), the trip shortened to 2 days and the party set to 3. Untouched Day 2 stays as in the course; the trip runs 2027-06-10 to 2027-06-11. The response also gives the estimate for this group and dates: `estimated_cost` 221,100 KRW per person / 663,300 KRW total for 3 travellers (`total_usd_approx` 499; `cost_breakdown_krw` transport 34,300 + food 240,000 + accommodation 284,000 + admissions and tours 105,000). The returned `open_in_app` is the short link `https://seoulshelf-tools.pages.dev/s/FRCGQN`, which answers with a 302 to the same plan in the app (`...2027-06-10.2...p3&lang=en&utm_source=mcp&utm_medium=ai_mcp&utm_campaign=mcp_all#board`).
 
 Called with only `course_id` and `party_size`, it keeps the whole course, uses the course's example date (`2027-05-12`) and returns `https://seoulshelf-tools.pages.dev/s/WUEPSN`; the `notes` say to ask the user for the real date and call again.
 
@@ -449,7 +449,7 @@ The servers return the plan; the free app it opens in adds these:
 
 ## Worked examples
 
-All responses below are real output from the live servers on 2026-12-29 (KST); the section near the top has the 2026-12-31 (KST) output. Links and URLs are shortened to `...` where noted.
+All responses below are real output from the live servers on 2026-12-29 (KST); the section near the top has the 2027-01-01 (KST) output. Links and URLs are shortened to `...` where noted.
 
 ### Example 1. Seoul, 2 nights 3 days, K-pop theme
 
@@ -680,7 +680,7 @@ Free window: 17:30 minus 14:30 minus 32 minutes of travel = **148 minutes**. Tha
 
 ---
 
-## Coverage — as of 2026-12-31 (KST)
+## Coverage — as of 2027-01-01 (KST)
 
 | App | Coverage | Courses / content | Extras |
 |---|---|---|---|
@@ -710,6 +710,7 @@ Under the hood, the open POI bundle covers 117 city datasets; the TripShelf city
 
 - **Read-only, no sign-in, no API key.** The servers return information and links only; no tool books or pays. `build_itinerary_link` stores only the short share link it returns (course, dates, group size, language, places — no names or contacts), and anyone who has that link can open it.
 - **No personal data is asked for or stored.** The servers do not see plans saved in the app or a user's chat history.
+- **Anonymous call totals.** The four public MCP endpoints count how often they are called — call type (`initialize`, `tools/list`, `tools/call:<tool name>`) and language — to see which tools are used. No IP address, request arguments or results are stored (PR #294, merged 2027-01-01; at the 2027-01-01 10:20 KST check the deployment was still pending).
 - Rate limit: 60 requests per minute per client location.
 - Responses contain only the lookups asked for: no coordinates, addresses, place IDs or individual fee tables. Raw data files are not served.
 - **Payments:** none. Booking links open the operator's or a booking partner's page; affiliate links are labelled.
