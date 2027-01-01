@@ -1,0 +1,106 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shelf Travel · 여행 코스 찾기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#172e32;font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}main,header{width:min(1120px,92%);margin:auto}header,.line,.row,form,.days,.price,.top,.mark{display:flex;align-items:center;gap:10px}header,.line,.row,.price{justify-content:space-between}header{padding:22px 0 18px;border-bottom:1px solid #d7dfdc}.mark{font-weight:800;font-size:19px;letter-spacing:-.6px}.mark svg{width:31px;height:31px}.stamp,small,footer,.hint,.sub{font-size:13px;color:#526969}.stamp{font:12px ui-monospace,monospace;letter-spacing:.5px}.top{justify-content:space-between;margin:24px 0 19px;flex-wrap:wrap}h1,h2,p,h3{margin:0}h1{font-size:30px;letter-spacing:-1.7px}h2{font-size:24px;letter-spacing:-1px}h3{font-size:17px}p{margin-top:4px;color:#526969}button,input,select,a{font:inherit;border:1px solid #cad7d3;background:white;border-radius:10px;padding:10px 14px;color:inherit;min-width:0}button,select,a{cursor:pointer}button{font-weight:650}button:hover,a:hover{border-color:#168270;background:#f3faf6}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d79336;outline-offset:2px}#place{width:190px}#submit,.days button[aria-pressed=true]{color:white;background:#096958;border-color:#096958}#submit{padding-inline:23px}#submit:hover{background:#004d41}#status{margin-bottom:11px;min-height:21px}.grid{display:grid;grid-template-columns:30% minmax(0,1fr);gap:22px;align-items:start}#results{display:grid;gap:10px;min-width:0}.card,.panel{border:1px solid #dde5e1;border-radius:16px;background:#fff;min-width:0}.card{padding:16px 18px;text-align:left;width:100%;display:grid;gap:7px;font-weight:400}.card strong{font-size:17px;letter-spacing:-.5px}.card[aria-pressed=true]{background:#e4f4ec;border-color:#147765;box-shadow:inset 0 0 0 1px #147765}.card[aria-pressed=true] small,.accent{color:#096958}.card .row{font-size:14px}.panel{padding:24px 27px}.panel:empty{display:none}.line{flex-wrap:wrap}.budget{background:#f4f7f5;border-radius:13px;padding:15px 18px;margin:18px 0 9px}.total{font-size:23px;letter-spacing:-.8px}.price{gap:5px;flex-wrap:wrap}.bar{height:7px;display:flex;overflow:hidden;border-radius:20px;gap:2px;margin:11px 0 13px}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cols b{display:block;margin-top:2px}.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px}.days{margin-top:18px;gap:7px;flex-wrap:wrap;padding:16px 0;border-top:1px solid #e5ebe7}.days button{font-size:14px;padding:6px 14px;border-radius:24px}.walk{margin:12px 0 0;padding:0;list-style:none}.stop{display:grid;grid-template-columns:105px 1fr;font-variant-numeric:tabular-nums}.time{font-size:13px;color:#486561;padding:2px 0}.desc{position:relative;padding:0 0 12px 20px;border-left:1px solid #c5d9d0}.desc:before{position:absolute;content:'';width:8px;height:8px;border-radius:50%;background:#0b7262;border:3px solid white;box-shadow:0 0 0 1px #86b6ad;left:-7.5px;top:5px}.stop:last-child .desc{border-color:transparent}.desc small{display:block;margin-top:3px}.moving{font-size:12px;color:#267064;padding-top:6px}.stay{padding:11px 14px;background:#f4f7f5;border-radius:9px;font-size:14px}.opt{border-top:1px solid #e2e8e4;padding-top:16px;margin-top:18px}.opt a{display:inline-block;text-decoration:none;font-weight:650;font-size:14px;color:#096958;border-color:#98bdb3}.plain{font-size:13px;padding:5px 10px}.sub{margin:10px 0}footer{margin:20px 0 36px;text-align:center}button:disabled{opacity:.6;cursor:wait}.error{color:#93351b}.stack{margin-top:8px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:14px}#results{display:flex;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x proximity}.card{flex:0 0 76%;max-width:295px;scroll-snap-align:start;padding:12px 14px;gap:4px}.top{gap:14px;margin:16px 0 12px}form{flex:1 1 380px;gap:6px}#place{width:0;flex:1}#submit{padding-inline:15px}header{padding:13px 0}.stamp{font-size:11px}.mark{font-size:17px}h1{font-size:24px}.panel{padding:17px}h2{font-size:21px}.cols{grid-template-columns:repeat(2,1fr)}.budget{padding:12px 14px;margin-top:13px}.days{gap:6px;margin-top:13px;padding:12px 0}.days button{padding:6px 11px}.stop{grid-template-columns:94px 1fr}.time{font-size:12px}.opt a{text-align:center;width:100%}.price{align-items:baseline}.total{font-size:21px}.card strong{font-size:16px}button,input,select{font-size:16px;padding:9px 10px}.hint,small,.sub{font-size:12px}}@media(max-width:360px){.panel{padding:12px}.stamp{letter-spacing:0}.line{gap:6px}}
+
+.guide{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;font-size:13px;font-weight:700;line-height:1.5;text-decoration:none;border-radius:8px;color:white;background:#086859;border:1px solid #086859;white-space:nowrap}.guide:hover{background:#044d44;color:white}.guide:after{content:'↗';font-size:14px}.guide-row{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}.notice{margin:9px 0 4px;padding:9px 12px;background:#fff5df;color:#684619;font-size:12px;border-radius:9px}.stay .guide{margin-left:auto}.stay>div small{display:block}.stack{margin-bottom:22px}.stay{flex-wrap:wrap}.desc .guide{margin-top:2px}.days{margin-top:12px;padding:12px 0}.desc{padding-bottom:10px}
+@media(max-width:560px){.guide-row{align-items:start;flex-direction:column}.guide{padding:8px 10px}.stay .guide{margin-left:0}.stay{align-items:start}.notice{line-height:1.6}.desc{padding-left:14px}.stop{grid-template-columns:89px 1fr}}
+</style>
+<header><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#096958"/><path d="M8 23h11a4 4 0 0 0 0-8h-6a3 3 0 1 1 0-6h9" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="9" r="3" fill="#ffce82"/></svg>Shelf Travel</div><span class="stamp">SDK 0.5.0 / DEMO</span></header><main>
+<div class="top"><h1>여행 코스 찾기</h1><form id="search"><select aria-label="여행 지역" id="scope"><option value="kr">국내</option><option value="world">해외</option></select><input required aria-label="도시 이름" maxlength="60" id="place" value="부산" placeholder="도시 이름"><button id="submit">검색</button></form></div>
+<div id="status" class="hint" role="status">코스 불러오는 중…</div><div class="grid"><nav id="results" aria-label="추천 코스"></nav><section class="panel" id="detail" aria-label="코스 상세" aria-live="polite"></section></div><footer>예시 일정과 예상 비용입니다. 방문 전 운영 시간과 실제 요금을 확인하세요.</footer></main>
+<script type="module">
+import { createShelf, courseLink, bookingGuides } from '../index.mjs';
+const api=createShelf();
+const $=id=>document.getElementById(id), panel=$('detail'), cards=$('results');
+const money=n=>Number.isFinite(n)?n.toLocaleString('ko-KR')+'원':'미제공';
+function el(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;}
+function btn(label,run,cls=''){const b=el('button',label,cls);b.type='button';b.onclick=run;return b;}
+function row(cls,...nodes){const r=el('div','',cls);r.append(...nodes);return r;}
+function press(parent,current){for(const b of parent.children)b.setAttribute('aria-pressed',String(current===b));}
+function msg(e){return e.status===429?'요청이 많습니다. 잠시 후 다시 시도하세요.':'불러오지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.';}
+const modes={walk:'도보',transit:'대중교통',taxi:'택시',car:'자동차',drive:'자동차',train:'기차',bus:'버스',flight:'항공',ferry:'배'};
+function travel(t){return (modes[t.mode]||t.mode||'이동')+(Number.isFinite(t.minutes)?' '+t.minutes+'분':'');}
+function guideButton(g){
+  const a=el('a',g.label,'guide');a.href=g.href;a.rel=g.rel;a.target='_blank';
+  a.setAttribute('aria-label',g.name+' '+g.label+' · '+g.app+' (새 탭)');
+  a.setAttribute('aria-describedby','guide-disclosure');return a;
+}
+function dayView(d,guides){
+  const forDay=guides.filter(g=>g.day===d.day);
+  const wrap=el('div');wrap.append(row('line',el('h3',d.city+' · '+d.day+'일차'),el('small',(d.rental_car?'렌터카 · ':'')+(d.transport_krw!=null?'교통비 '+money(d.transport_krw):''))));
+  if(d.transfer){const t=d.transfer;wrap.append(el('p',[t.from+' → '+t.to,travel(t),[t.depart,t.arrive].filter(Boolean).join(' ~ ')].filter(Boolean).join(' · '),'sub'));}
+  const list=el('ol','','walk');
+  for(const [i,s] of d.stops.entries()){
+    const li=el('li','','stop'),desc=el('div','','desc');
+    const label=el('strong',s.name+(s.type==='meal'?' · 식사':''));
+    const g=forDay.find(x=>x.kind==='stop' && x.stopIndex===i && x.name===s.name);
+    desc.append(g?row('guide-row',label,guideButton(g)):label);
+    if(s.opening_hours) desc.append(el('small','운영 '+s.opening_hours));
+    const move=d.stops[i+1]?.travel_from_previous;
+    if(move)desc.append(el('div','다음 장소까지 '+travel(move),'moving'));
+    li.append(el('span',[s.start,s.end].filter(Boolean).join(' ~ '),'time'),desc);list.append(li);
+  }
+  wrap.append(list);
+  if(d.stay?.name){
+    const hotel=row('line stay',row('hotel',el('strong','숙소 · '+d.stay.name),el('small',d.stay.estimated_krw_per_night!=null?'1박 '+money(d.stay.estimated_krw_per_night):'')));
+    const g=forDay.find(x=>x.kind==='stay' && x.name===d.stay.name);
+    if(g)hotel.append(guideButton(g));wrap.append(hotel);
+  }
+  return wrap;
+}
+function budget(o){
+  const c=o.estimated_cost, box=el('div','','budget');
+  box.append(row('price',el('strong',c.travellers+'인 예상 비용'),el('b',money(c.total_krw),'total'),el('span','1인 '+money(c.per_person_krw),'accent')));
+  const costs=o.cost_breakdown_krw;if(!costs)return box;
+  const cols=el('div','','cols'),bar=el('div','','bar');
+  for(const [key,label,color] of [['accommodation','숙박','#106c5e'],['food','식비','#db9140'],['transport','교통','#5789ae'],['admissions_and_tours','입장·투어','#9375ab']]){
+    const amount=costs[key],item=el('div'),dot=el('i','','dot'),name=el('small',label);dot.style.background=color;name.prepend(dot);item.append(name,el('b',money(amount)));cols.append(item);
+    if(amount>0){const part=el('div');part.style.background=color;part.style.flex=String(amount);bar.append(part);}
+  }
+  box.append(bar,cols);return box;
+}
+function draw(o,refresh){
+  const route=courseLink(o);
+  const head=row('line',el('h2',o.title),btn('새로고침',refresh,'plain'));
+  panel.replaceChildren(head,el('p',o.summary||''),budget(o));
+  const note=[o.example_start_date?o.example_start_date+' 출발 예시':'',o.source==='TripShelf'?'목적지행 항공료 제외':'첫 도시까지 이동비 제외',o.unpriced?'일부 비용 미산정':''].filter(Boolean);
+  panel.append(el('div',note.join(' · '),'hint'));
+  if(o.unpriced)panel.append(el('small',o.unpriced));
+  const guides=bookingGuides(o);
+  if(guides.length){const notice=el('p','예약 정보는 '+guides[0].app+' 안내 페이지에서 열립니다. '+guides[0].disclosure,'notice');notice.id='guide-disclosure';panel.append(notice);}
+  if(!o.summary_only){
+    const tabs=el('div','','days'),view=el('div');tabs.setAttribute('aria-label','여행 날짜 선택');
+    for(const d of o.itinerary){const b=btn(d.day+'일차',()=>{press(tabs,b);view.replaceChildren(dayView(d,guides));});tabs.append(b);}
+    if(o.itinerary.length>1){const all=btn('전체 일정',()=>{press(tabs,all);view.replaceChildren(...o.itinerary.map(d=>row('stack',dayView(d,guides))));});tabs.append(all);}
+    panel.append(tabs,view);tabs.firstElementChild.click();
+  }else panel.append(el('p','현재 요약만 제공됩니다. 상세 일정은 나중에 다시 조회해 주세요.','sub'));
+  const tail=row('line opt',el('small',o.source+' · 데이터 '+o.data_version));
+  if(route){const a=el('a',route.app+'에서 이 일정 편집하기 ↗');a.href=route.href;a.target='_blank';a.rel=route.rel;a.setAttribute('aria-label',route.app+'에서 이 일정 편집하기 (새 탭)');tail.append(a);}
+  panel.append(tail);
+}
+let task;
+function begin(){task?.abort();task=new AbortController();return task.signal;}
+async function choose(c,kr,b){
+  const signal=begin();press(cards,b);panel.replaceChildren(el('p','일정과 예상 비용을 불러오는 중…'));
+  try{const result=await (kr?api.koreaDetail:api.worldDetail)({course_id:c.course_id,lang:'ko'},{signal});
+    if(!signal.aborted){draw(result,()=>choose(c,kr,b));b.querySelector('b').textContent=money(result.estimated_cost.per_person_krw);}
+  }catch(e){if(!signal.aborted)panel.replaceChildren(el('p',msg(e),'error'),btn('다시 조회',()=>choose(c,kr,b),'plain'));}
+}
+async function search(){
+  const kr=$('scope').value==='kr',place=$('place').value.trim(),signal=begin();cards.replaceChildren();panel.replaceChildren();cards.scrollLeft=0;
+  if(!place){$('status').textContent='도시 이름을 입력하세요.';return;}
+  $('status').textContent='추천 코스를 찾는 중…';
+  try{
+    const f=await (kr?api.searchKorea:api.searchWorld)({place,lang:'ko',limit:6},{signal});if(signal.aborted)return;
+    $('status').textContent=f.courses.length?place+' · '+f.matches+'개 중 '+f.courses.length+'개 코스 표시':'코스를 찾지 못했어요. 지역이나 도시 이름을 확인하세요.';
+    for(const c of f.courses){const b=btn('',()=>choose(c,kr,b),'card');
+      b.append(el('small',c.cities?.join(' · ')||place),el('strong',c.title),row('row',el('small','1인 예상'),el('b',money(c.estimated_cost.per_person_krw))));cards.append(b);
+    }
+    if(f.courses.length)await choose(f.courses[0],kr,cards.firstElementChild);
+  }catch(e){if(!signal.aborted)$('status').textContent=msg(e);}
+}
+$('scope').onchange=()=>{$('place').value=$('scope').value==='kr'?'부산':'도쿄';search();};
+$('search').onsubmit=e=>{e.preventDefault();search();};
+search();
+</script></html>

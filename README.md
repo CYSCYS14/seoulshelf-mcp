@@ -2,6 +2,8 @@
 
 **Free, read-only MCP servers that let an AI assistant plan a trip from the same data as the SeoulShelf trip planners: day-by-day schedules with estimated travel time and mode between stops, cost breakdowns, official and booking links, and the duty-free and customs rules for the way there and back.**
 
+**[Shelf Travel SDK 0.5.0](sdk/)** · Build a travel UI or chatbot with JavaScript and TypeScript declarations. [Browser demo](sdk/demo.html) · [Node.js example](sdk/examples/chatbot.mjs) · [한국어](sdk/README.ko.md)
+
 SeoulShelf MCP is the public Model Context Protocol layer of three free web apps:
 
 | App | What it plans | Site |
@@ -728,7 +730,7 @@ Under the hood, the open POI bundle covers 117 city datasets; the TripShelf city
 
 ## This repository
 
-This repository holds documentation and a few small MIT-licensed client examples: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md` and [`examples/`](examples/) (Claude Desktop / Cursor config, Python and Node clients). It has no app source code, no place or price data, and no personal data.
+This repository contains the [MIT-licensed client SDK](sdk/), documentation and small client examples: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md` and [`examples/`](examples/) (Claude Desktop / Cursor config, Python and Node clients). It has no app source code, no place or price data, and no personal data.
 
 ## Links
 

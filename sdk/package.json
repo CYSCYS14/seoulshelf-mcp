@@ -1,0 +1,33 @@
+{
+  "name": "shelf-travel-sdk",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Travel itineraries and cost estimates for custom UIs and chatbots, with optional Shelf booking guides and planner links",
+  "license": "MIT",
+  "main": "./index.mjs",
+  "types": "./index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.mts",
+    "inputs.mjs",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node examples/check.mjs",
+    "demo": "node build-demo.mjs",
+    "start": "node examples/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

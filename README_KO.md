@@ -2,6 +2,8 @@
 
 **AI 비서가 SeoulShelf 플래너와 같은 자료로 일정을 짜도록 돕는 무료 읽기 전용 MCP 서버입니다. 하루 단위 시간표, 구간별 이동 수단과 예상 이동 시간, 비용 내역, 공식·예약 링크, 그리고 출국과 귀국 때의 면세·세관 규정까지 돌려줍니다.**
 
+**[Shelf Travel SDK 0.5.0](sdk/README.ko.md)** · 자바스크립트로 여행 일정과 예상 비용을 내 앱이나 챗봇에 표시할 수 있습니다. [브라우저 데모](sdk/demo.html) · [챗봇 예제](sdk/examples/chatbot.mjs) · [English](sdk/)
+
 SeoulShelf MCP는 무료 웹앱 세 곳의 공개 Model Context Protocol 계층입니다.
 
 | 앱 | 다루는 여행 | 주소 |
@@ -729,7 +731,7 @@ claude mcp list
 
 ## 이 저장소
 
-문서와 작은 MIT 라이선스 예제가 있습니다: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md`, [`examples/`](examples/) (Claude Desktop / Cursor 설정, Python·Node 클라이언트). 앱 소스 코드, 장소·요금 자료, 개인정보는 없습니다.
+[MIT 라이선스 클라이언트 SDK](sdk/README.ko.md), 문서와 연동 예제가 있습니다: `README.md`, `README_KO.md`, `CHANGELOG.md`, `huggingface-card.md`, [`examples/`](examples/) (Claude Desktop / Cursor 설정, Python·Node 클라이언트). 앱 소스 코드, 장소·요금 자료, 개인정보는 없습니다.
 
 ## 링크
 
