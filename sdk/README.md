@@ -2,6 +2,8 @@
 
 [한국어 가이드](README.ko.md) · Dependency-free ES modules, Node 20+ or a modern browser. Browse day plans, stops, travel times and cost estimates in your own UI. No planner handoff is required. Not published to npm.
 
+[Try the live playground](https://cyscys14.github.io/seoulshelf-mcp/) in English, Japanese or Spanish. Choose Tokyo, Busan or Bangkok to see an itinerary and the JavaScript call side by side. No installation or API key required.
+
 ## Try the demo (Node.js 20+)
 
 ```sh
