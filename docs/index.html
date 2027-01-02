@@ -1,0 +1,583 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shelf Travel SDK · Playground</title><!--MIT License
+
+Copyright (c) 2026 Shelfmaker
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#172e32;font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}main,header{width:min(1120px,92%);margin:auto}header,.line,.row,form,.days,.price,.top,.mark{display:flex;align-items:center;gap:10px}header,.line,.row,.price{justify-content:space-between}header{padding:22px 0 18px;border-bottom:1px solid #d7dfdc}.mark{font-weight:800;font-size:19px;letter-spacing:-.6px}.mark svg{width:31px;height:31px}.stamp,small,footer,.hint,.sub{font-size:13px;color:#526969}.stamp{font:12px ui-monospace,monospace;letter-spacing:.5px}.top{justify-content:space-between;margin:24px 0 19px;flex-wrap:wrap}h1,h2,p,h3{margin:0}h1{font-size:30px;letter-spacing:-1.7px}h2{font-size:24px;letter-spacing:-1px}h3{font-size:17px}p{margin-top:4px;color:#526969}button,input,select,a{font:inherit;border:1px solid #cad7d3;background:white;border-radius:10px;padding:10px 14px;color:inherit;min-width:0}button,select,a{cursor:pointer}button{font-weight:650}button:hover,a:hover{border-color:#168270;background:#f3faf6}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d79336;outline-offset:2px}#place{width:190px}#submit,.days button[aria-pressed=true]{color:white;background:#096958;border-color:#096958}#submit{padding-inline:23px}#submit:hover{background:#004d41}#status{margin-bottom:11px;min-height:21px}.grid{display:grid;grid-template-columns:30% minmax(0,1fr);gap:22px;align-items:start}#results{display:grid;gap:10px;min-width:0}.card,.panel{border:1px solid #dde5e1;border-radius:16px;background:#fff;min-width:0}.card{padding:16px 18px;text-align:left;width:100%;display:grid;gap:7px;font-weight:400}.card strong{font-size:17px;letter-spacing:-.5px}.card[aria-pressed=true]{background:#e4f4ec;border-color:#147765;box-shadow:inset 0 0 0 1px #147765}.card[aria-pressed=true] small,.accent{color:#096958}.card .row{font-size:14px}.panel{padding:24px 27px}.panel:empty{display:none}.line{flex-wrap:wrap}.budget{background:#f4f7f5;border-radius:13px;padding:15px 18px;margin:18px 0 9px}.total{font-size:23px;letter-spacing:-.8px}.price{gap:5px;flex-wrap:wrap}.bar{height:7px;display:flex;overflow:hidden;border-radius:20px;gap:2px;margin:11px 0 13px}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cols b{display:block;margin-top:2px}.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px}.days{margin-top:18px;gap:7px;flex-wrap:wrap;padding:16px 0;border-top:1px solid #e5ebe7}.days button{font-size:14px;padding:6px 14px;border-radius:24px}.walk{margin:12px 0 0;padding:0;list-style:none}.stop{display:grid;grid-template-columns:105px 1fr;font-variant-numeric:tabular-nums}.time{font-size:13px;color:#486561;padding:2px 0}.desc{position:relative;padding:0 0 12px 20px;border-left:1px solid #c5d9d0}.desc:before{position:absolute;content:'';width:8px;height:8px;border-radius:50%;background:#0b7262;border:3px solid white;box-shadow:0 0 0 1px #86b6ad;left:-7.5px;top:5px}.stop:last-child .desc{border-color:transparent}.desc small{display:block;margin-top:3px}.moving{font-size:12px;color:#267064;padding-top:6px}.stay{padding:11px 14px;background:#f4f7f5;border-radius:9px;font-size:14px}.opt{border-top:1px solid #e2e8e4;padding-top:16px;margin-top:18px}.opt a{display:inline-block;text-decoration:none;font-weight:650;font-size:14px;color:#096958;border-color:#98bdb3}.plain{font-size:13px;padding:5px 10px}.sub{margin:10px 0}footer{margin:20px 0 36px;text-align:center}button:disabled{opacity:.6;cursor:wait}.error{color:#93351b}.stack{margin-top:8px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:14px}#results{display:flex;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x proximity}.card{flex:0 0 76%;max-width:295px;scroll-snap-align:start;padding:12px 14px;gap:4px}.top{gap:14px;margin:16px 0 12px}form{flex:1 1 380px;gap:6px}#place{width:0;flex:1}#submit{padding-inline:15px}header{padding:13px 0}.stamp{font-size:11px}.mark{font-size:17px}h1{font-size:24px}.panel{padding:17px}h2{font-size:21px}.cols{grid-template-columns:repeat(2,1fr)}.budget{padding:12px 14px;margin-top:13px}.days{gap:6px;margin-top:13px;padding:12px 0}.days button{padding:6px 11px}.stop{grid-template-columns:94px 1fr}.time{font-size:12px}.opt a{text-align:center;width:100%}.price{align-items:baseline}.total{font-size:21px}.card strong{font-size:16px}button,input,select{font-size:16px;padding:9px 10px}.hint,small,.sub{font-size:12px}}@media(max-width:360px){.panel{padding:12px}.stamp{letter-spacing:0}.line{gap:6px}}
+
+.guide{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;font-size:13px;font-weight:700;line-height:1.5;text-decoration:none;border-radius:8px;color:white;background:#086859;border:1px solid #086859;white-space:nowrap}.guide:hover{background:#044d44;color:white}.guide:after{content:'↗';font-size:14px}.guide-row{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}.notice{margin:9px 0 4px;padding:9px 12px;background:#fff5df;color:#684619;font-size:12px;border-radius:9px}.stay .guide{margin-left:auto}.stay>div small{display:block}.stack{margin-bottom:22px}.stay{flex-wrap:wrap}.desc .guide{margin-top:2px}.days{margin-top:12px;padding:12px 0}.desc{padding-bottom:10px}
+@media(max-width:560px){.guide-row{align-items:start;flex-direction:column}.guide{padding:8px 10px}.stay .guide{margin-left:0}.stay{align-items:start}.notice{line-height:1.6}.desc{padding-left:14px}.stop{grid-template-columns:89px 1fr}}
+
+body{word-break:normal;font:15px/1.5 system-ui,sans-serif}h1,h2,.mark{letter-spacing:-.45px}h1{font-size:clamp(24px,3vw,34px)}header,.price,.line,.row{flex-wrap:wrap}header{gap:12px}header a,footer a{border:none;background:none;padding:0;color:#076455;text-underline-offset:3px}#lang{font-size:14px;padding:6px}#cities{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}#cities [aria-pressed=true]{background:#096958;color:white}#cities button{border-radius:20px;padding:7px 16px}button{color:inherit}button:disabled{opacity:.55;cursor:wait}.grid{grid-template-columns:36% minmax(0,1fr)}aside,section{min-width:0}pre{background:#133638;color:#ecf6eb;padding:19px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 Consolas,monospace;margin:0 0 15px}pre b{color:#fee1a3}pre span{color:#8bdace}h2{font-size:23px}.panel{padding:20px 23px}.days{flex-wrap:wrap}.hint{line-height:1.6}.stop{grid-template-columns:72px minmax(0,1fr)}.desc{padding-left:18px}footer{padding:18px 0;text-align:left}.stamp{letter-spacing:0}.mark{gap:10px}.desc small{display:block}.moving{margin-bottom:6px}#detail:empty{display:block;min-height:120px;background:#fafbf8}#detail:empty:before{content:'···';color:#096958;font-size:28px}#detail h2{margin-top:5px}#go{background:#096958;color:white}#guidebox{margin-top:12px}#lang{max-width:124px}@media(max-width:820px){.grid{grid-template-columns:1fr;gap:14px}pre{font-size:13px;padding:12px 15px;margin-bottom:8px}header{padding:14px 0}.mark{font-size:16px}header .stamp{display:none}.panel{padding:16px}.top{margin:16px 0 12px}h2{font-size:20px}.cols{grid-template-columns:1fr 1fr}.price{gap:8px}.days button{font-size:14px;padding:6px 12px}.stop{grid-template-columns:55px minmax(0,1fr)}.guide{white-space:normal}}</style>
+<header><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#096958"/><path d="M8 23h11a4 4 0 0 0 0-8h-6a3 3 0 1 1 0-6h9" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="9" r="3" fill="#ffce82"/></svg>Shelf Travel <span class="stamp">SDK 0.5.0</span></div><div class="row"><a href="https://github.com/CYSCYS14/seoulshelf-mcp/tree/v0.5.0/sdk" target="_blank" rel="noopener noreferrer">GitHub ↗</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option></select></div></header><main><div class="top"><h1 id="title"></h1></div><div id="cities"></div><div class="grid"><aside><pre id="snippet"></pre><div id="status" class="hint" role="status"></div><div id="actions"></div></aside><section class="panel" id="detail" aria-live="polite"></section></div><footer id="foot"></footer></main>
+<script type="module">export const inputs = {
+  "seoulshelf_search_courses": {
+    "type": "object",
+    "properties": {
+      "place": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "art",
+          "beach",
+          "budget",
+          "culture",
+          "family",
+          "first_time",
+          "food",
+          "kpop",
+          "local",
+          "nature",
+          "night",
+          "photo",
+          "rainy_day",
+          "shopping",
+          "slow",
+          "solo"
+        ]
+      },
+      "days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      },
+      "max_krw_per_person": {
+        "type": "integer",
+        "minimum": 10000,
+        "maximum": 100000000
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ko",
+          "ja",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ar",
+          "fr",
+          "pt"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "seoulshelf_get_course_detail": {
+    "type": "object",
+    "properties": {
+      "course_id": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ko",
+          "ja",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ar",
+          "fr",
+          "pt"
+        ]
+      }
+    },
+    "required": [
+      "course_id"
+    ],
+    "additionalProperties": false
+  },
+  "tripshelf_search_courses": {
+    "type": "object",
+    "properties": {
+      "place": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "art",
+          "beach",
+          "budget",
+          "culture",
+          "family",
+          "first_time",
+          "food",
+          "golf",
+          "hot_spring",
+          "local",
+          "nature",
+          "night",
+          "photo",
+          "rainy_day",
+          "shopping",
+          "slow",
+          "solo"
+        ]
+      },
+      "days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      },
+      "max_krw_per_person": {
+        "type": "integer",
+        "minimum": 10000,
+        "maximum": 100000000
+      },
+      "no_rental_car": {
+        "type": "boolean"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ko",
+          "ja",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ar",
+          "fr",
+          "pt"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "tripshelf_get_course_detail": {
+    "type": "object",
+    "properties": {
+      "course_id": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ko",
+          "ja",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ar",
+          "fr",
+          "pt"
+        ]
+      }
+    },
+    "required": [
+      "course_id"
+    ],
+    "additionalProperties": false
+  },
+  "get_duty_free_rules": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "maxLength": 40
+      },
+      "from": {
+        "type": "string",
+        "maxLength": 40
+      },
+      "item": {
+        "type": "string",
+        "enum": [
+          "all",
+          "goods",
+          "alcohol",
+          "tobacco",
+          "restricted",
+          "entry_form",
+          "tax_refund"
+        ]
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ko",
+          "ja",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ar",
+          "fr",
+          "pt"
+        ]
+      }
+    },
+    "required": [
+      "to"
+    ],
+    "additionalProperties": false
+  },
+  "build_itinerary_link": {
+    "type": "object",
+    "properties": {
+      "course_id": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      },
+      "party_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9
+      },
+      "start_date": {
+        "type": "string",
+        "maxLength": 10,
+        "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+      },
+      "trip_days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      },
+      "days": {
+        "type": "array",
+        "maxItems": 14,
+        "items": {
+          "type": "object",
+          "required": [
+            "day",
+            "places"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 14
+            },
+            "places": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          }
+        }
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ko",
+          "ja",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ar",
+          "fr",
+          "pt"
+        ]
+      }
+    },
+    "required": [
+      "course_id",
+      "party_size"
+    ],
+    "additionalProperties": false
+  }
+};
+
+
+
+export const endpoint = 'https://tripshelf.pages.dev/mcp/all';
+export const tools = Object.freeze({
+  "searchKorea": "seoulshelf_search_courses",
+  "koreaDetail": "seoulshelf_get_course_detail",
+  "searchWorld": "tripshelf_search_courses",
+  "worldDetail": "tripshelf_get_course_detail",
+  "dutyFree": "get_duty_free_rules",
+  "itinerary": "build_itinerary_link"
+});
+
+export class ShelfError extends Error {
+  constructor(code, message, details = {}) {
+    super(message);
+    this.name = 'ShelfError';
+    this.code = code;
+    Object.assign(this, details);
+  }
+}
+
+function validate(schema, v, field = 'arguments') {
+  const reject = () => { throw new ShelfError('INPUT', 'Invalid ' + field); };
+  switch (schema.type) {
+    case 'object': {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) reject();
+      for (const key of schema.required || []) {
+        if (!Object.hasOwn(v, key)) throw new ShelfError('INPUT', 'Missing ' + field + '.' + key);
+      }
+      for (const [k, value] of Object.entries(v)) {
+        if (!Object.hasOwn(schema.properties, k)) reject();
+        validate(schema.properties[k], value, field + '.' + k);
+      }
+      break;
+    }
+    case 'array':
+      if (!Array.isArray(v) || v.length > schema.maxItems) reject();
+      v.forEach((item,i) => validate(schema.items, item, field + '[' + i + ']'));
+      break;
+    case 'integer':
+      if (!Number.isSafeInteger(v) || v < schema.minimum || v > schema.maximum) reject();
+      break;
+    case 'boolean': if (typeof v !== 'boolean') reject(); break;
+    case 'string':
+      if (typeof v !== 'string' || !v.trim() || v.length > schema.maxLength ||
+          (schema.enum && !schema.enum.includes(v)) ||
+          (schema.pattern && !new RegExp(schema.pattern).test(v))) reject();
+      if (field.endsWith('.start_date')) {
+        const d = new Date(v + 'T00:00:00Z');
+        if (!Number.isFinite(+d) || d.toISOString().slice(0, 10) !== v) reject();
+      }
+      break;
+    default: reject();
+  }
+}
+
+// The hosted service accepts independent, stateless JSON-RPC requests.
+// Do not retry automatically: itinerary creation may store a share link.
+const send = globalThis.fetch?.bind(globalThis);
+export function createShelf(config = {}) {
+  if (!config || typeof config !== 'object' || Array.isArray(config) || Object.keys(config).some(k => k !== 'timeoutMs'))
+    throw new ShelfError('CONFIG', 'Only timeoutMs is configurable');
+  const { timeoutMs = 15000 } = config;
+  if (typeof send !== 'function' || !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 120000)
+    throw new ShelfError('CONFIG', 'Provide fetch and a timeout of 1–120000 ms');
+  let sequence = 0;
+  async function rpc(method, params, { signal } = {}) {
+    const id = ++sequence;
+    const ctrl = new AbortController();
+    const cancel = () => ctrl.abort();
+    if (signal?.aborted) throw new ShelfError('ABORT', 'Cancelled');
+    signal?.addEventListener('abort', cancel, { once: true });
+    const timer = setTimeout(cancel, timeoutMs);
+    try {
+      const res = await send(endpoint, {
+        method: 'POST', cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+        body: JSON.stringify({ jsonrpc: '2.0', id, method, params }), signal: ctrl.signal
+      });
+      if (!res.ok) throw new ShelfError('HTTP', 'HTTP ' + res.status, {
+        status: res.status, retryAfter: res.headers.get('retry-after') || undefined
+      });
+      let json;
+      try { json = await res.json(); } catch (e) {
+        if (ctrl.signal.aborted) throw e;
+        throw new ShelfError('RESPONSE', 'Expected a JSON response');
+      }
+      if (json?.jsonrpc !== '2.0' || json.id !== id) throw new ShelfError('RESPONSE', 'Unexpected RPC response');
+      if (json.error) throw new ShelfError('RPC', 'RPC failed', { rpcCode: json.error.code });
+      const r = json.result;
+      if (method === 'tools/list') {
+        if (!Array.isArray(r?.tools)) throw new ShelfError('RESPONSE', 'Missing tools');
+        return freezeTree(r.tools.filter(t=>Object.values(tools).includes(t?.name)).map(t=>({name:t.name,inputSchema:inputs[t.name]})));
+      }
+      const text = r?.content?.find?.(part => part.type === 'text')?.text;
+      if (r?.isError) throw new ShelfError('TOOL', 'Tool failed; check course or search criteria');
+      let value = r?.structuredContent;
+      if (value == null && text) { try { value = JSON.parse(text); } catch { /* handled below */ } }
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ShelfError('RESPONSE', 'Missing tool data');
+      return project(value, params);
+    } catch (e) {
+      if (e instanceof ShelfError) throw e;
+      if (signal?.aborted) throw new ShelfError('ABORT', 'Cancelled');
+      if (ctrl.signal.aborted) throw new ShelfError('TIMEOUT', 'Request timed out');
+      throw new ShelfError('NETWORK', 'Cannot reach Shelf Travel');
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', cancel);
+    }
+  }
+  const client = { listTools: options => rpc('tools/list', {}, options) };
+  for (const [method,name] of Object.entries(tools)) {
+    client[method] = async (args = {}, options) => {
+      let data;
+      try { data = JSON.parse(JSON.stringify(args)); } catch { throw new ShelfError('INPUT', 'Expected JSON arguments'); }
+      validate(inputs[name], data);
+      return rpc('tools/call', { name, arguments: data }, options);
+    };
+  }
+  return Object.freeze(client);
+}
+
+function freezeTree(item) {
+  if (item && typeof item === 'object' && !Object.isFrozen(item)) {
+    for (const value of Object.values(item)) freezeTree(value);
+    Object.freeze(item);
+  }
+  return item;
+}
+freezeTree(inputs);
+
+// Keep the optional route out of JSON, templates and LLM context by default.
+// Booking information is a separate UI action, never a vendor URL in course JSON.
+const guides = new WeakMap();
+const noGuides = Object.freeze([]);
+export function bookingGuides(detail) { return guides.get(detail) || noGuides; }
+function collectGuides(detail,raw,world,requested) {
+  if (!detail.itinerary) return;
+  const origin = world ? 'https://tripshelf.pages.dev' : 'https://seoulshelf-tools.pages.dev';
+  const results=[];
+  const add=(place,visible,day,stopIndex)=>{
+    const href=place?.affiliate_booking_page;
+    if (!visible?.name || typeof href!=='string' || !href.startsWith(origin+'/go/')) return;
+    const match=/^([a-z2-7]{8})\?lang=(en|ko|ja|zh-CN|zh-TW|es|ar|fr|pt)$/.exec(href.slice(origin.length+4));
+    if (!match || href!==origin+'/go/'+match[0] || (requested && match[2]!==requested)) return;
+    results.push({day,stopIndex,kind:stopIndex===null?'stay':'stop',name:visible.name,
+      app:detail.source,href,rel:'sponsored noopener noreferrer',
+      label:match[2]==='ko'?'예약 정보 확인하기':'View booking information',
+      disclosure:match[2]==='ko'?'안내 페이지에서 제휴 링크로 예약하면 추가 부담 없이 Shelf가 수수료를 받을 수 있습니다.':'Shelf may earn a commission on affiliate bookings on the guide page, at no extra cost to you.'});
+  };
+  detail.itinerary.forEach((day,i)=>{
+    const original=raw.itinerary[i];
+    day.stops.forEach((stop,j)=>add(original.stops[j],stop,day.day,j));
+    add(original.stay,day.stay,day.day,null);
+  });
+  guides.set(detail,freezeTree(results));
+}
+
+const routes = new WeakMap();
+export function courseLink(course) { return routes.get(course) || null; }
+function readRoute(result, world) {
+  const raw = result.open_in_app;
+  if (typeof raw !== 'string') return null;
+
+  const origin = world ? 'https://tripshelf.pages.dev' : 'https://seoulshelf-tools.pages.dev';
+  if (!raw.startsWith(origin + '/?') || /[\s\\]/.test(raw)) return null;
+  let u;
+  try { u = new URL(raw); } catch { return null; }
+  if (u.origin !== origin || u.pathname !== '/' || u.hash !== '#board') return null;
+  const q = u.searchParams;
+  const allowed = ['lang','utm_source','utm_medium','utm_campaign',...(world ? ['country','preset','start'] : ['pl'])];
+  for (const k of q.keys()) if (!allowed.includes(k) || q.getAll(k).length !== 1) return null;
+  if (world) {
+    const [region,...key] = result.course_id.split('.');
+    if (q.get('country') !== (region === 'vn' ? 'sea' : region) || q.get('preset') !== key.join('.')) return null;
+   } else if (!q.get('pl')) return null;
+  if ([...q.values()].some(v=>/[\\/:?#&=\s]/u.test(v))) return null;
+  return Object.freeze({app:world?'TripShelf':'SeoulShelf',href:raw,rel:'noopener noreferrer'});
+}
+function invalid() { throw new ShelfError('RESPONSE','Inconsistent course data'); }
+const plain = v => typeof v==='string' && !/(?:https?:|www\.|\/go\/|affiliate_|booking_page|\b(?:klook|trip\.com|getyourguide|viator|kkday)\b)/i.test(v);
+function pick(src, keys) {
+  const dst = {};
+  for (const key of keys.split(' ')) {
+    const v = src?.[key];
+    if (plain(v) || typeof v==='boolean' || Number.isFinite(v)) dst[key]=v;
+  }
+  return dst;
+}
+const costKeys='total_krw per_person_krw travellers total_usd_approx';
+const categoryKeys='transport food accommodation admissions_and_tours';
+function dayData(row) {
+  if (!Number.isInteger(row?.day) || !Array.isArray(row.stops)) invalid();
+  const out=pick(row,'day city rental_car transport_krw');
+  if(row.transfer) out.transfer=pick(row.transfer,'from to mode depart arrive minutes');
+  if(row.stay) out.stay=pick(row.stay,'name estimated_krw_per_night');
+  out.stops=row.stops.map(stop=>{
+    const item=pick(stop,'start end name type opening_hours');
+    if (!item.name) invalid();
+    if(stop.travel_from_previous) item.travel_from_previous=pick(stop.travel_from_previous,'mode minutes');
+    return item;
+  });
+  return out;
+}
+function courseData(raw,world,detail) {
+  const out=pick(raw,'course_id title summary days nights country rental_car_days');
+  if (typeof out.course_id!=='string' || !out.title || !raw.estimated_cost) invalid();
+  for (const k of ['cities','themes']) if(Array.isArray(raw[k])) out[k]=raw[k].filter(plain);
+  out.estimated_cost=pick(raw.estimated_cost,costKeys);
+  if (!['total_krw','per_person_krw','travellers'].every(k=>Number.isFinite(out.estimated_cost[k]))) invalid();
+  if (detail) {
+    Object.assign(out, pick(raw,'example_start_date data_version exchange_rate_date'));
+    if(raw.cost_breakdown_krw) out.cost_breakdown_krw=pick(raw.cost_breakdown_krw,categoryKeys);
+    if(Array.isArray(raw.itinerary)) out.itinerary=raw.itinerary.map(dayData);
+    out.summary_only=!out.itinerary?.length;
+  }
+  const route=readRoute(raw,world);
+  if(route) routes.set(out,route);
+  return out;
+}
+function project(raw,{name,arguments:args}) {
+  // Separate, explicit opt-ins. These two tools are never used by the course UI.
+  if(name===tools.dutyFree || name===tools.itinerary) return freezeTree(raw);
+  const world=name===tools.searchWorld || name===tools.worldDetail;
+  const detail=name===tools.koreaDetail || name===tools.worldDetail;
+  let result;
+  if(detail) {
+    if(raw.course_id!==args.course_id) invalid();
+    result=courseData(raw,world,true);
+  } else {
+    if(!Array.isArray(raw.courses) || !Number.isInteger(raw.matches)) invalid();
+    result=pick(raw,'matches data_version exchange_rate_date');
+    result.courses=raw.courses.map(row=>courseData(row,world,false));
+  }
+  result.source=world?'TripShelf':'SeoulShelf';
+  result.cost_note=world?'Estimate in KRW. Flights to the destination excluded.':'Estimate in KRW. Travel to the first city excluded.';
+  const missing=raw.cost_note?.match?.(/Not priced: [^.]+\./)?.[0];
+  if (missing && plain(missing)) {result.unpriced=missing; result.cost_note+=' '+missing;}
+  if(detail) collectGuides(result,raw,world,args.lang);
+  return freezeTree(result);
+}
+
+
+const uiLang=document.getElementById('lang'), client=createShelf(), byId=k=>document.getElementById(k);
+const textMap={en:['From JavaScript to a day plan','Tokyo','Busan','Bangkok','Loading itinerary…','Copy example','Copied','Day ','Estimate per person','Party size','Getting to the first city is not included.','Flights to the destination are not included.','Not priced','Stay','Food','Transit','Activities','Only a summary is available.','Could not load this itinerary. Check your connection and try again.','Try again','Sample costs in Korean won, not live quotes. Some names may appear in the local language.','Booking guide','Shelf may earn a commission at no extra cost to you if you book through an affiliate link on a guide page.','Walk','Public transit','Taxi','Car','min','The service is busy. Please wait before trying again.','Select and copy the code above.','Some costs are missing.','Sample trip for','people','Night in'],ja:['JavaScript で旅程を表示する','東京','釜山','バンコク','旅程を取得中…','コードをコピー','コピーしました','日目','1人あたりの概算','人数','最初の都市までの交通費は含みません。','目的地までの航空運賃は含みません。','未算定','宿泊','食事','交通','入場・ツアー','現在は概要のみ表示できます。','読み込めませんでした。接続を確認してください。','再試行','費用は韓国ウォン建ての概算で、リアルタイムの料金ではありません。地名などは現地語で表示される場合があります。','予約ガイド','ガイド内の提携リンクから予約すると、追加負担なしで Shelf が手数料を受け取る場合があります。','徒歩','公共交通','タクシー','車','分','混雑しています。しばらくしてからお試しください。','上のコードを選択してコピーしてください。','一部の費用は未算定です。','モデルプラン：','人','宿泊先'],es:['De JavaScript al itinerario de un día','Tokio','Busan','Bangkok','Cargando el itinerario…','Copiar ejemplo','Copiado','Día ','Estimación por persona','Viajeros','No incluye el traslado a la primera ciudad.','No incluye los vuelos al destino.','Sin estimar','Alojamiento','Comida','Transporte','Actividades','Solo hay un resumen disponible.','No se pudo cargar el itinerario. Comprueba la conexión.','Reintentar','Costes estimados en wones surcoreanos, no son precios en tiempo real. Algunos nombres pueden aparecer en el idioma local.','Guía de reservas','Shelf puede recibir una comisión sin coste adicional para ti si reservas a través de un enlace de afiliado en la guía.','A pie','Transporte público','Taxi','Coche','min','Servicio ocupado. Espera antes de volver a intentarlo.','Selecciona y copia el código de arriba.','Faltan algunos costes.','Ejemplo para','personas','Alojamiento']};
+const cityIds=['jp.tokyo-first4','busan-coast','th.bangkok-first3'];let cityNo=0,job;
+function elem(tag,text='',cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+function holder(cls,...items){const e=elem('div','',cls);e.append(...items);return e}
+function action(text,fn){const b=elem('button',text);b.onclick=fn;return b}
+async function showTrip(){job?.abort();job=new AbortController();const {signal}=job,lang=uiLang.value,t=textMap[lang],id=cityIds[cityNo],m=cityNo===1?'koreaDetail':'worldDetail',out=byId('detail'),status=byId('status');document.documentElement.lang=lang;byId('title').textContent=t[0];byId('foot').textContent=t[20];out.replaceChildren();status.textContent=t[4];byId('actions').replaceChildren();
+byId('cities').replaceChildren(...cityIds.map((x,i)=>{const b=action(t[i+1],()=>{cityNo=i;showTrip()});b.setAttribute('aria-pressed',String(i===cityNo));return b}));
+const code=byId('snippet');code.replaceChildren('import { createShelf } from ',elem('b',"'./index.mjs'"),';\n\nconst sdk = createShelf();\nconst trip = await sdk.',elem('span',m),'({\n  course_id: ',elem('b',"'"+id+"'"),',\n  lang: ',elem('b',"'"+lang+"'"),'\n});\n\nconsole.log(trip.estimated_cost);\nif (!trip.summary_only) {\n  console.table(trip.itinerary[0]?.stops);\n}');const copy=action(t[5],async()=>{try{await navigator.clipboard.writeText(code.textContent);copy.textContent=t[6]}catch{const range=document.createRange();range.selectNodeContents(code);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);copy.textContent=t[29]}});byId('actions').append(copy);
+try{const trip=await client[m]({course_id:id,lang},{signal});if(signal.aborted)return;const cost=trip.estimated_cost,items=bookingGuides(trip),fmt=v=>Number.isFinite(v)?'₩'+v.toLocaleString('en-US'):t[12];status.textContent=trip.source+' · '+trip.data_version+' · Node.js 20+ / sdk/';out.append(elem('small',t[cityNo+1]+'  /  '+(trip.example_start_date||'')),elem('h2',trip.title||t[cityNo+1]));const box=holder('budget',holder('price',elem('small',t[8]),elem('strong',fmt(cost.per_person_krw),'total'),elem('small',t[9]+': '+cost.travellers)));const totals=holder('cols');for(const [i,k] of ['accommodation','food','transport','admissions_and_tours'].entries()){totals.append(holder('',elem('small',t[i+13]),elem('b',fmt(trip.cost_breakdown_krw?.[k]))))}box.append(elem('small',t[31]+' '+cost.travellers+' '+t[32]+' · '+fmt(cost.total_krw)),totals);out.append(box,elem('div',t[cityNo===1?10:11]+(trip.unpriced?' '+t[30]:''),'hint'));if(trip.unpriced)out.append(elem('small',trip.unpriced));if(trip.summary_only||!trip.itinerary?.length){out.append(elem('p',t[17]));return}
+const days=holder('days'),view=holder('');out.append(days,view);function drawDay(day,focus){for(const b of days.children)b.setAttribute('aria-pressed',String(b===focus));const list=elem('ol','','walk');view.replaceChildren();const here=items.filter(g=>g.day===day.day);if(here.length)view.append(elem('p',t[22],'notice'));function link(g){const a=elem('a',t[21]+' · '+g.app,'guide');a.href=g.href;a.rel=g.rel;a.target='_blank';return a}for(const [i,s] of day.stops.entries()){const li=elem('li','','stop'),desc=holder('desc',elem('strong',s.name)),g=here.find(x=>x.kind==='stop'&&x.stopIndex===i&&x.name===s.name);if(g)desc.append(holder('guide-row',link(g)));const move=day.stops[i+1]?.travel_from_previous;if(move){const mode=({walk:t[23],transit:t[24],taxi:t[25],car:t[26],drive:t[26]})[move.mode]||move.mode||'';desc.append(elem('div',[mode,Number.isFinite(move.minutes)?move.minutes+' '+t[27]:''].filter(Boolean).join(' · '),'moving'))}li.append(elem('span',s.start||'','time'),desc);list.append(li)}view.append(list);if(day.stay?.name){const hotel=holder('line stay',elem('strong',t[33]+' · '+day.stay.name)),g=here.find(x=>x.kind==='stay'&&x.name===day.stay.name);if(g)hotel.append(link(g));view.append(hotel)}}for(const d of trip.itinerary){const b=action(lang==='ja'?d.day+t[7]:t[7]+d.day,()=>drawDay(d,b));days.append(b)}days.firstElementChild.click();
+}catch(e){if(!signal.aborted){status.textContent=e.status===429?t[28]:t[18];out.replaceChildren(action(t[19],showTrip))}}}
+uiLang.onchange=showTrip;showTrip();</script></html>
